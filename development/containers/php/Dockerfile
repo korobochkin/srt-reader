@@ -15,6 +15,9 @@ RUN \
    addgroup -g $GID php \
    && adduser -u $UID -G php -D -s /bin/sh php
 
+RUN \
+   docker-php-ext-install mbstring
+
 USER $UID:$GID
 
 WORKDIR /home/php/app
