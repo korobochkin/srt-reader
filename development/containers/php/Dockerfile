@@ -2,11 +2,12 @@ FROM php:8.6.0RC5-cli-alpine AS php-base
 
 SHELL ["/bin/sh", "-euo", "pipefail", "-c"]
 
+# oniguruma-dev - required by "docker-php-ext-install mbstring"
 RUN \
     --mount=type=cache,target=/var/cache/apk,sharing=locked \
     apk update --progress=no \
     && apk upgrade --progress=no \
-    && apk add --progress=no make
+    && apk add --progress=no make oniguruma-dev
 
 ARG UID
 ARG GID
