@@ -25,7 +25,7 @@ services:
         gid: '1001'
         mode: 0400
       - source: php_xdebug
-        target: /usr/local/etc/php/conf.d/xdebug.ini
+        target: /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
         uid: '1001'
         gid: '1001'
         mode: 0400
