@@ -175,7 +175,7 @@ final class SrtBlockNodeFactoryTest extends TestCase
     public function testCreateThrowsExceptionForEmptyArray(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Invalid $children structure: expected at least 4 elements but got 0');
+        $this->expectExceptionMessageIs('Invalid $children structure: expected at least 4 elements but got 0');
 
         /** @psalm-suppress InvalidArgument Intentionally testing invalid input */
         SrtBlockNodeFactory::create(array());
@@ -196,7 +196,7 @@ final class SrtBlockNodeFactoryTest extends TestCase
         );
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Invalid $children structure: expected at least 4 elements but got 3');
+        $this->expectExceptionMessageIs('Invalid $children structure: expected at least 4 elements but got 3');
 
         /** @psalm-suppress InvalidArgument Intentionally testing invalid input */
         SrtBlockNodeFactory::create($children);
