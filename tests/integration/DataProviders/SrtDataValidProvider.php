@@ -12,6 +12,8 @@ final class SrtDataValidProvider extends AbstractSrtDataProvider
 {
     /**
      * @psalm-api
+     *
+     * @return list<array{0: string, 1: SrtDocumentNode}>
      */
     public static function getValid(): array
     {

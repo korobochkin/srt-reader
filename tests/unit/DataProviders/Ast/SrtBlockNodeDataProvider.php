@@ -8,9 +8,10 @@ final class SrtBlockNodeDataProvider
 {
     /**
      * @psalm-api
-     * @return iterable<string, array{int, int, int, string}>
+     *
+     * @return \Generator<string, list{int, int, int, string}, mixed, null>
      */
-    public static function constructorDataProvider(): iterable
+    public static function constructorDataProvider(): \Generator
     {
         yield 'typical subtitle block' => array(
             1,

@@ -107,9 +107,9 @@ final class SrtDocumentNodeFactoryTest extends TestCase
     }
 
     /**
-     * @return iterable<string, array{list<SrtBlockNode>, int<0, max>}>
+     * @return \Generator<string, list{list<SrtBlockNode>, int}, mixed, null>
      */
-    public static function childrenDataProvider(): iterable
+    public static function childrenDataProvider(): \Generator
     {
         yield 'empty' => array(
             array(),

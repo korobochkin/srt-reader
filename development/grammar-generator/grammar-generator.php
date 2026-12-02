@@ -34,7 +34,7 @@ try {
     );
 } catch (\Exception $exception) {
     $isError = true;
-    echo 'Error: ' . $exception->getMessage() . \PHP_EOL;
+    echo 'Error: ' . htmlentities($exception->getMessage()) . \PHP_EOL;
 } finally {
     /** @psalm-suppress RedundantCondition */
     if (isset($source) && is_resource($source)) {

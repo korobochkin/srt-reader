@@ -55,9 +55,9 @@ final class SrtBlockNodeFactoryTest extends TestCase
     }
 
     /**
-     * @return iterable<string, array{positive-int}>
+     * @return \Generator<string, list{int<1, max>}, mixed, null>
      */
-    public static function indexDataProvider(): iterable
+    public static function indexDataProvider(): \Generator
     {
         yield 'first subtitle' => array(1);
         yield 'typical index' => array(42);
@@ -271,9 +271,9 @@ final class SrtBlockNodeFactoryTest extends TestCase
     }
 
     /**
-     * @return iterable<string, array{int<0, max>, int<0, max>, int<0, max>, int<0, max>, int<0, max>}>
+     * @return \Generator<string, list{int, int, int, int, int}, mixed, null>
      */
-    public static function createTimeDataProvider(): iterable
+    public static function createTimeDataProvider(): \Generator
     {
         yield 'zero time' => array(0, 0, 0, 0, 0);
         yield 'one millisecond' => array(0, 0, 0, 1, 1);

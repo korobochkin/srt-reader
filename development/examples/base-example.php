@@ -24,7 +24,7 @@ try {
     }
 } catch (\Exception $exception) {
     $isError = true;
-    echo "Parse error: " . $exception->getMessage() . \PHP_EOL;
+    echo "Parse error: " . htmlentities($exception->getMessage()) . \PHP_EOL;
 } finally {
     /** @psalm-suppress RedundantCondition */
     if (isset($content) && is_resource($content)) {
