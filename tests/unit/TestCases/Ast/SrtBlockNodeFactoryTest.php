@@ -271,7 +271,7 @@ final class SrtBlockNodeFactoryTest extends TestCase
     }
 
     /**
-     * @return \Generator<string, list{int, int, int, int, int}, mixed, null>
+     * @return \Generator<string, list{non-negative-int, non-negative-int, non-negative-int, non-negative-int, non-negative-int}, mixed, null>
      */
     public static function createTimeDataProvider(): \Generator
     {

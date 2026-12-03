@@ -22,7 +22,7 @@ final class SrtDocumentNodeFactoryTest extends TestCase
         $result = SrtDocumentNodeFactory::create(array());
 
         self::assertInstanceOf(SrtDocumentNode::class, $result);
-        self::assertSame(0, $result->count());
+        self::assertCount(0, $result);
     }
 
     /**
@@ -37,7 +37,7 @@ final class SrtDocumentNodeFactoryTest extends TestCase
 
         $result = SrtDocumentNodeFactory::create($children);
 
-        self::assertSame(1, $result->count());
+        self::assertCount(1, $result);
     }
 
     /**
@@ -54,7 +54,7 @@ final class SrtDocumentNodeFactoryTest extends TestCase
 
         $result = SrtDocumentNodeFactory::create($children);
 
-        self::assertSame(3, $result->count());
+        self::assertCount(3, $result);
     }
 
     /**
@@ -107,7 +107,7 @@ final class SrtDocumentNodeFactoryTest extends TestCase
     }
 
     /**
-     * @return \Generator<string, list{list<SrtBlockNode>, int}, mixed, null>
+     * @return \Generator<string, list{list<SrtBlockNode>, non-negative-int}, mixed, null>
      */
     public static function childrenDataProvider(): \Generator
     {
