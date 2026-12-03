@@ -60,9 +60,9 @@ x-php-8-5: &service-php-8-5
     - /tmp
     - /run
 
-x-php: &service-php
+x-php-8-6: &service-php
   build: &service-php-build
-    dockerfile: ./development/containers/php/Dockerfile
+    dockerfile: ./development/containers/php-8.6/Dockerfile
     context: .
     target: php-base
     args:
@@ -172,4 +172,4 @@ services:
 
 configs:
   php:
-    file: ./containers/php/php-production.ini
+    file: ./containers/php-8.6/php-production.ini
