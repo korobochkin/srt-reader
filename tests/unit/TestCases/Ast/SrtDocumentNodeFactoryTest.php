@@ -102,7 +102,7 @@ final class SrtDocumentNodeFactoryTest extends TestCase
     {
         $result = SrtDocumentNodeFactory::create($children);
 
-        self::assertSame($expectedCount, $result->count());
+        self::assertCount($expectedCount, $result);
         self::assertSame($children, iterator_to_array($result));
     }
 

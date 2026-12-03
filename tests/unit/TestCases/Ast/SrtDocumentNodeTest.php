@@ -64,7 +64,7 @@ final class SrtDocumentNodeTest extends TestCase
     {
         $document = new SrtDocumentNode(array());
 
-        self::assertSame(0, $document->count());
+        self::assertCount(0, $document);
     }
 
     /**
@@ -89,7 +89,7 @@ final class SrtDocumentNodeTest extends TestCase
         $block = new SrtBlockNode(1, 0, 1000, 'Test');
         $document = new SrtDocumentNode(array($block));
 
-        self::assertSame(1, $document->count());
+        self::assertCount(1, $document);
     }
 
     /**
@@ -105,7 +105,7 @@ final class SrtDocumentNodeTest extends TestCase
         );
         $document = new SrtDocumentNode($children);
 
-        self::assertSame(3, $document->count());
+        self::assertCount(3, $document);
     }
 
     /**
@@ -205,11 +205,11 @@ final class SrtDocumentNodeTest extends TestCase
     {
         $document = new SrtDocumentNode($children);
 
-        self::assertSame($expectedCount, $document->count());
+        self::assertCount($expectedCount, $document);
     }
 
     /**
-     * @return \Generator<string, list{list<SrtBlockNode>, int}, mixed, null>
+     * @return \Generator<string, list{list<SrtBlockNode>, non-negative-int}, mixed, null>
      */
     public static function childrenCountDataProvider(): \Generator
     {
