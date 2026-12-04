@@ -22,7 +22,7 @@ final class SrtDocumentNodeFactoryTest extends TestCase
         $result = SrtDocumentNodeFactory::create(array());
 
         self::assertInstanceOf(SrtDocumentNode::class, $result);
-        self::assertSame(0, $result->count());
+        self::assertCount(0, $result);
     }
 
     /**
@@ -37,7 +37,7 @@ final class SrtDocumentNodeFactoryTest extends TestCase
 
         $result = SrtDocumentNodeFactory::create($children);
 
-        self::assertSame(1, $result->count());
+        self::assertCount(1, $result);
     }
 
     /**
@@ -54,7 +54,7 @@ final class SrtDocumentNodeFactoryTest extends TestCase
 
         $result = SrtDocumentNodeFactory::create($children);
 
-        self::assertSame(3, $result->count());
+        self::assertCount(3, $result);
     }
 
     /**
@@ -102,14 +102,14 @@ final class SrtDocumentNodeFactoryTest extends TestCase
     {
         $result = SrtDocumentNodeFactory::create($children);
 
-        self::assertSame($expectedCount, $result->count());
+        self::assertCount($expectedCount, $result);
         self::assertSame($children, iterator_to_array($result));
     }
 
     /**
-     * @return iterable<string, array{list<SrtBlockNode>, int<0, max>}>
+     * @return \Generator<string, list{list<SrtBlockNode>, non-negative-int}, mixed, null>
      */
-    public static function childrenDataProvider(): iterable
+    public static function childrenDataProvider(): \Generator
     {
         yield 'empty' => array(
             array(),

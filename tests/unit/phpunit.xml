@@ -4,11 +4,11 @@
          bootstrap="../../vendor/autoload.php"
          colors="true"
          cacheDirectory=".cache"
-         executionOrder="depends,defects"
+         resolveDependencies="true"
          beStrictAboutOutputDuringTests="true"
          failOnRisky="true"
          failOnWarning="true"
-         cacheResult="false"
+         recordTestRunHistory="false"
 >
     <testsuites>
         <testsuite name="unit">

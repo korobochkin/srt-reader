@@ -50,7 +50,7 @@ final class SrtParserTest extends TestCase
     {
         $result = $this->parser->parse('');
 
-        self::assertSame(0, $result->count());
+        self::assertCount(0, $result);
     }
 
     /**
@@ -67,7 +67,7 @@ final class SrtParserTest extends TestCase
 
         $result = $this->parser->parse($srt);
 
-        self::assertSame(1, $result->count());
+        self::assertCount(1, $result);
     }
 
     /**
@@ -84,7 +84,7 @@ final class SrtParserTest extends TestCase
 
         $result = $this->parser->parse($srt);
 
-        self::assertSame(2, $result->count());
+        self::assertCount(2, $result);
     }
 
     /**
@@ -180,7 +180,7 @@ final class SrtParserTest extends TestCase
 
             $result = $this->parser->parse($stream);
 
-            self::assertSame(1, $result->count());
+            self::assertCount(1, $result);
             $blocks = iterator_to_array($result);
             self::assertSame('From stream', $blocks[0]->getText());
         } finally {
@@ -209,7 +209,7 @@ final class SrtParserTest extends TestCase
 
             $result = $this->parser->parse($stream);
 
-            self::assertSame(0, $result->count());
+            self::assertCount(0, $result);
         } finally {
             /**
              * @psalm-suppress RedundantConditionGivenDocblockType
@@ -234,7 +234,7 @@ final class SrtParserTest extends TestCase
 
         $result = $this->parser->parse($srt);
 
-        self::assertSame(1, $result->count());
+        self::assertCount(1, $result);
         $blocks = iterator_to_array($result);
         self::assertSame('Windows line endings', $blocks[0]->getText());
     }

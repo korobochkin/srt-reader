@@ -55,9 +55,9 @@ final class SrtBlockNodeFactoryTest extends TestCase
     }
 
     /**
-     * @return iterable<string, array{positive-int}>
+     * @return \Generator<string, list{int<1, max>}, mixed, null>
      */
-    public static function indexDataProvider(): iterable
+    public static function indexDataProvider(): \Generator
     {
         yield 'first subtitle' => array(1);
         yield 'typical index' => array(42);
@@ -175,7 +175,7 @@ final class SrtBlockNodeFactoryTest extends TestCase
     public function testCreateThrowsExceptionForEmptyArray(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Invalid $children structure: expected at least 4 elements but got 0');
+        $this->expectExceptionMessageIs('Invalid $children structure: expected at least 4 elements but got 0');
 
         /** @psalm-suppress InvalidArgument Intentionally testing invalid input */
         SrtBlockNodeFactory::create(array());
@@ -196,7 +196,7 @@ final class SrtBlockNodeFactoryTest extends TestCase
         );
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Invalid $children structure: expected at least 4 elements but got 3');
+        $this->expectExceptionMessageIs('Invalid $children structure: expected at least 4 elements but got 3');
 
         /** @psalm-suppress InvalidArgument Intentionally testing invalid input */
         SrtBlockNodeFactory::create($children);
@@ -271,9 +271,9 @@ final class SrtBlockNodeFactoryTest extends TestCase
     }
 
     /**
-     * @return iterable<string, array{int<0, max>, int<0, max>, int<0, max>, int<0, max>, int<0, max>}>
+     * @return \Generator<string, list{non-negative-int, non-negative-int, non-negative-int, non-negative-int, non-negative-int}, mixed, null>
      */
-    public static function createTimeDataProvider(): iterable
+    public static function createTimeDataProvider(): \Generator
     {
         yield 'zero time' => array(0, 0, 0, 0, 0);
         yield 'one millisecond' => array(0, 0, 0, 1, 1);

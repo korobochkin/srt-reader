@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 use Phplrt\Compiler\Compiler;
 
+if (\PHP_SAPI !== 'cli') {
+    exit(1);
+}
+
 require __DIR__ . '/../../vendor/autoload.php';
 
 try {

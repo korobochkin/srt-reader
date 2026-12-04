@@ -12,6 +12,8 @@ final class SrtDataInvalidProvider extends AbstractSrtDataProvider
 {
     /**
      * @psalm-api
+     *
+     * @return list<array{0: string, 1: array{0: class-string<\Throwable>, 1: non-empty-string, 2: int}}>
      */
     public static function getInvalid(): array
     {

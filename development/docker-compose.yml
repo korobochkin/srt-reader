@@ -3,7 +3,7 @@ name: srt-reader
 services:
   php:
     build:
-      dockerfile: ./development/containers/php/Dockerfile
+      dockerfile: ./development/containers/php-8.6/Dockerfile
       context: ./../
       target: develop
       args:
@@ -25,7 +25,7 @@ services:
         gid: '1001'
         mode: 0400
       - source: php_xdebug
-        target: /usr/local/etc/php/conf.d/xdebug.ini
+        target: /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
         uid: '1001'
         gid: '1001'
         mode: 0400
@@ -38,6 +38,6 @@ services:
 
 configs:
   php:
-    file: ./containers/php/php-production.ini
+    file: ./containers/php-8.6/php-production.ini
   php_xdebug:
-    file: ./containers/php/xdebug.ini
+    file: ./containers/php-8.6/xdebug.ini
