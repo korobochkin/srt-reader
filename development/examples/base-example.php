@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+if (\PHP_SAPI !== 'cli') {
+    exit(1);
+}
+
 require_once __DIR__ . '/../../vendor/autoload.php';
 
 use Korobochkin\SrtReader\SrtGrammar;
@@ -24,7 +28,7 @@ try {
     }
 } catch (\Exception $exception) {
     $isError = true;
-    echo "Parse error: " . htmlentities($exception->getMessage()) . \PHP_EOL;
+    echo "Parse error: " . $exception->getMessage() . \PHP_EOL;
 } finally {
     /** @psalm-suppress RedundantCondition */
     if (isset($content) && is_resource($content)) {

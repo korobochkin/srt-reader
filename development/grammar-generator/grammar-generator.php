@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 use Phplrt\Compiler\Compiler;
 
+if (\PHP_SAPI !== 'cli') {
+    exit(1);
+}
+
 require __DIR__ . '/../../vendor/autoload.php';
 
 try {
@@ -34,7 +38,7 @@ try {
     );
 } catch (\Exception $exception) {
     $isError = true;
-    echo 'Error: ' . htmlentities($exception->getMessage()) . \PHP_EOL;
+    echo 'Error: ' . $exception->getMessage() . \PHP_EOL;
 } finally {
     /** @psalm-suppress RedundantCondition */
     if (isset($source) && is_resource($source)) {
