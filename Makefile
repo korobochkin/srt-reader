@@ -135,6 +135,10 @@ git-diff:
 	rm -f tmp/diff.txt
 	git diff main --no-color -U10 --raw --output=tmp/diff.txt
 
+set-permissions:
+	# Use the same UID, GID as in the development/docker-compose.yml
+	bash development/shells/set-permissions.sh 1001 1001
+
 .PHONY: \
 	build \
 	bake-tests \
@@ -163,4 +167,5 @@ git-diff:
 	tests-integration \
 	strace-base-example \
 	strace-%-base-example \
-	git-diff
+	git-diff \
+	set-permissions
