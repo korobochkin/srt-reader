@@ -11,7 +11,9 @@ SUBGID_START=$(getsubids -g "${USER}" | awk '{print $3; exit}')
 TARGET_UID=$((SUBUID_START + CONTAINER_UID - 1))
 TARGET_GID=$((SUBGID_START + CONTAINER_GID - 1))
 
-mkdir -p vendor
+if [ ! -d vendor ]; then
+  mkdir -p vendor
+fi
 
 sudo chown -R \
   "${TARGET_UID}:${TARGET_GID}" \
@@ -31,6 +33,13 @@ find \
 find \
   development grammar source tests vendor \
   -type d \
+  -print0 \
+  | \
+  xargs -0 sudo chmod 777
+
+find \
+  vendor/bin \
+  -type f \
   -print0 \
   | \
   xargs -0 sudo chmod 777
