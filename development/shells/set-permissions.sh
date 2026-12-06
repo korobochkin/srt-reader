@@ -15,10 +15,6 @@ if [ ! -d vendor ]; then
   mkdir -p vendor
 fi
 
-sudo chown -R \
-  "${TARGET_UID}:${TARGET_GID}" \
-  development grammar source tests vendor composer.json composer.lock
-
 sudo chmod \
   666 \
   composer.json composer.lock
@@ -43,3 +39,7 @@ find \
   -print0 \
   | \
   xargs -0 sudo chmod 777
+
+sudo chown -R \
+  "${TARGET_UID}:${TARGET_GID}" \
+  development grammar source tests vendor composer.json composer.lock
