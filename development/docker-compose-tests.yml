@@ -27,8 +27,8 @@ x-php-8-4: &service-php-8-4
     - ./../tests:/home/php/app/tests:read-only
     - ./../Makefile:/home/php/app/Makefile:read-only
   tmpfs:
-    - /tmp
-    - /run
+    - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+    - /run:rw,noexec,nosuid,nodev,size=16m,mode=0755
 
 x-php-8-5: &service-php-8-5
   build: &service-php-8-5-build
@@ -57,8 +57,8 @@ x-php-8-5: &service-php-8-5
     - ./../tests:/home/php/app/tests:read-only
     - ./../Makefile:/home/php/app/Makefile:read-only
   tmpfs:
-    - /tmp
-    - /run
+    - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+    - /run:rw,noexec,nosuid,nodev,size=16m,mode=0755
 
 x-php-8-6: &service-php
   build: &service-php-build
@@ -93,8 +93,8 @@ x-php-8-6: &service-php
     - ./../tests:/home/php/app/tests:read-only
     - ./../Makefile:/home/php/app/Makefile:read-only
   tmpfs:
-    - /tmp
-    - /run
+    - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+    - /run:rw,noexec,nosuid,nodev,size=16m,mode=0755
 
 name: srt-reader
 services:
