@@ -1,4 +1,4 @@
-FROM php:8.4.27-cli-alpine AS php-base
+FROM php:8.4.28-cli-alpine AS php-base
 
 SHELL ["/bin/sh", "-euo", "pipefail", "-c"]
 
