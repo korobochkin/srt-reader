@@ -22,10 +22,10 @@ x-php-8-4: &service-php-8-4
   read_only: true
   user: 1001:1001
   volumes:
-    - ./../grammar:/home/php/app/grammar:read-only
-    - ./../source:/home/php/app/source:read-only
-    - ./../tests:/home/php/app/tests:read-only
-    - ./../Makefile:/home/php/app/Makefile:read-only
+    - ./../grammar:/home/php/app/grammar:ro
+    - ./../source:/home/php/app/source:ro
+    - ./../tests:/home/php/app/tests:ro
+    - ./../Makefile:/home/php/app/Makefile:ro
   tmpfs:
     - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
     - /run:rw,noexec,nosuid,nodev,size=16m,mode=0755
@@ -52,10 +52,10 @@ x-php-8-5: &service-php-8-5
   read_only: true
   user: 1001:1001
   volumes:
-    - ./../grammar:/home/php/app/grammar:read-only
-    - ./../source:/home/php/app/source:read-only
-    - ./../tests:/home/php/app/tests:read-only
-    - ./../Makefile:/home/php/app/Makefile:read-only
+    - ./../grammar:/home/php/app/grammar:ro
+    - ./../source:/home/php/app/source:ro
+    - ./../tests:/home/php/app/tests:ro
+    - ./../Makefile:/home/php/app/Makefile:ro
   tmpfs:
     - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
     - /run:rw,noexec,nosuid,nodev,size=16m,mode=0755
@@ -88,10 +88,10 @@ x-php-8-6: &service-php
       gid: '1001'
       mode: 0400
   volumes:
-    - ./../grammar:/home/php/app/grammar:read-only
-    - ./../source:/home/php/app/source:read-only
-    - ./../tests:/home/php/app/tests:read-only
-    - ./../Makefile:/home/php/app/Makefile:read-only
+    - ./../grammar:/home/php/app/grammar:ro
+    - ./../source:/home/php/app/source:ro
+    - ./../tests:/home/php/app/tests:ro
+    - ./../Makefile:/home/php/app/Makefile:ro
   tmpfs:
     - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
     - /run:rw,noexec,nosuid,nodev,size=16m,mode=0755
@@ -147,10 +147,10 @@ services:
         - srt-reader-psalm:latest
     volumes:
       - ./../development:/home/php/app/development
-      - ./../grammar:/home/php/app/grammar:read-only
-      - ./../source:/home/php/app/source:read-only
-      - ./../tests:/home/php/app/tests:read-only
-      - ./../Makefile:/home/php/app/Makefile:read-only
+      - ./../grammar:/home/php/app/grammar:ro
+      - ./../source:/home/php/app/source:ro
+      - ./../tests:/home/php/app/tests:ro
+      - ./../Makefile:/home/php/app/Makefile:ro
 
   php-cs-fixer:
     <<: *service-php
@@ -163,12 +163,12 @@ services:
       GITHUB_ACTIONS: ${GITHUB_ACTIONS:-false}
     volumes:
       - ./../development:/home/php/app/development
-      - ./../grammar:/home/php/app/grammar:read-only
-      - ./../source:/home/php/app/source:read-only
-      - ./../tests:/home/php/app/tests:read-only
-      - ./../Makefile:/home/php/app/Makefile:read-only
-      - ./../composer.json:/home/php/app/composer.json:read-only
-      - ./../composer.lock:/home/php/app/composer.lock:read-only
+      - ./../grammar:/home/php/app/grammar:ro
+      - ./../source:/home/php/app/source:ro
+      - ./../tests:/home/php/app/tests:ro
+      - ./../Makefile:/home/php/app/Makefile:ro
+      - ./../composer.json:/home/php/app/composer.json:ro
+      - ./../composer.lock:/home/php/app/composer.lock:ro
 
 configs:
   php:
