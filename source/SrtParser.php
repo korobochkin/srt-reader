@@ -20,6 +20,10 @@ class SrtParser
     /** @psalm-suppress UnusedProperty */
     private LexerInterface $lexer;
 
+
+    /**
+     * @var ParserInterface<SrtDocumentNode>
+     */
     private ParserInterface $parser;
 
     /**
