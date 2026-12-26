@@ -44,10 +44,6 @@ class SrtParser
     public function __construct(array $config)
     {
         \assert(isset($config['tokens']['default']), 'Missing "tokens.default" in config');
-        \assert(isset($config['skip']), 'Missing "skip" in config');
-        \assert(isset($config['grammar']), 'Missing "grammar" in config');
-        \assert(isset($config['initial']), 'Missing "initial" in config');
-        \assert(isset($config['reducers']), 'Missing "reducers" in config');
 
         $this->lexer = new Lexer(
             $config['tokens']['default'],
