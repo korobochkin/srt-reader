@@ -13,22 +13,22 @@
 %token  T_NEWLINE       \r?\n
 %token  T_TEXT          (?<=^)[^\r\n]+
 
-#Document -> { return \Korobochkin\SrtReader\Ast\SrtDocumentNodeFactory::create($children); }
+Document -> { return \Korobochkin\SrtReader\Ast\SrtDocumentNodeFactory::create($children); }
     : Block()*
     ;
 
-#Block -> { return \Korobochkin\SrtReader\Ast\SrtBlockNodeFactory::create($children); }
+Block -> { return \Korobochkin\SrtReader\Ast\SrtBlockNodeFactory::create($children); }
     : <T_INDEX> ::T_NEWLINE::
       Timecode() ::T_NEWLINE::
       TextLines()
       ::T_BLANK::?
     ;
 
-#Timecode
+Timecode
     : <T_TIMECODE> ::T_ARROW:: <T_TIMECODE>
     ;
 
-#TextLines
+TextLines
     : TextLine()+
     ;
 

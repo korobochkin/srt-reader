@@ -100,7 +100,7 @@ psalm-alter:
 vendor: composer.json composer.lock
 	composer install --no-scripts --no-interaction --no-progress --classmap-authoritative
 
-grammar/srt.php: grammar/srt.pp vendor
+grammar/srt.php: grammar/srt.pp3 vendor
 	php ./development/grammar-generator/grammar-generator.php
 
 grammar: grammar/srt.php code
