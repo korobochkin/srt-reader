@@ -4,98 +4,56 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c0f714c1ffefa7ea590efdde24713741",
+    "content-hash": "bb3c49646e920311adadedcc8d3654b8",
     "packages": [
         {
-            "name": "phplrt/phplrt",
-            "version": "3.7.5",
+            "name": "phplrt/lexer",
+            "version": "4.2.5",
             "source": {
                 "type": "git",
-                "url": "https://github.com/phplrt/phplrt.git",
-                "reference": "336d21ebb680d5760b48d326936595d297151e3a"
+                "url": "https://github.com/phplrt/lexer.git",
+                "reference": "7d3b4a1be8d4d5115e4e55cd122380180829e76b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phplrt/phplrt/zipball/336d21ebb680d5760b48d326936595d297151e3a",
-                "reference": "336d21ebb680d5760b48d326936595d297151e3a",
+                "url": "https://api.github.com/repos/phplrt/lexer/zipball/7d3b4a1be8d4d5115e4e55cd122380180829e76b",
+                "reference": "7d3b4a1be8d4d5115e4e55cd122380180829e76b",
                 "shasum": ""
             },
             "require": {
-                "ext-json": "*",
-                "ext-mbstring": "*",
                 "ext-pcre": "*",
-                "ext-spl": "*",
                 "php": "^8.1",
-                "symfony/deprecation-contracts": "^2.5|^3.0"
+                "phplrt/lexer-contracts": "^4.2",
+                "phplrt/source-contracts": "^4.2"
             },
             "provide": {
-                "phplrt/exception-contracts-implementation": "^3.7",
-                "phplrt/lexer-contracts-implementation": "^3.7",
-                "phplrt/parser-contracts-implementation": "^3.7",
-                "phplrt/position-contracts-implementation": "^3.7",
-                "phplrt/source-contracts-implementation": "^3.7"
-            },
-            "replace": {
-                "phplrt/ast-contracts": "*",
-                "phplrt/buffer": "*",
-                "phplrt/compiler": "*",
-                "phplrt/contracts": "*",
-                "phplrt/exception": "*",
-                "phplrt/exception-contracts": "*",
-                "phplrt/grammar": "*",
-                "phplrt/grammar-contracts": "*",
-                "phplrt/lexer": "*",
-                "phplrt/lexer-contracts": "*",
-                "phplrt/parser": "*",
-                "phplrt/parser-contracts": "*",
-                "phplrt/position": "*",
-                "phplrt/position-contracts": "*",
-                "phplrt/runtime": "*",
-                "phplrt/source": "*",
-                "phplrt/source-contracts": "*",
-                "phplrt/visitor": "*"
+                "phplrt/lexer-contracts-implementation": "^4.0"
             },
             "require-dev": {
-                "friendsofphp/php-cs-fixer": "^3.62",
-                "httpsoft/http-message": "^1.1",
-                "jetbrains/phpstorm-attributes": "^1.0",
-                "phpstan/extension-installer": "^1.4",
-                "phpstan/phpstan": "^1.11",
-                "phpstan/phpstan-strict-rules": "^1.6",
-                "phpunit/phpunit": "^10.5|^11.0",
-                "psr/http-message": "^1.0|^2.0",
-                "rector/rector": "^1.2",
-                "symfony/var-dumper": "^5.4|^6.0|^7.0",
-                "symplify/monorepo-builder": "^11.2"
+                "ext-mbstring": "*",
+                "phplrt/exception": "^4.2",
+                "phplrt/lexer-builder": "^4.2",
+                "phplrt/source": "^4.2",
+                "phpstan/phpstan": "^2.3",
+                "testo/testo": "^0.10.45"
+            },
+            "suggest": {
+                "llm/skills": "Delivers the bundled phplrt agent skills into your AI coding assistant",
+                "phplrt/exception": "Renders the syntax errors along with the fragment of the source code they occurred in"
             },
             "type": "library",
             "extra": {
+                "skills": {
+                    "source": "resources/skills"
+                },
                 "branch-alias": {
-                    "dev-main": "3.x-dev",
-                    "dev-master": "3.x-dev"
+                    "dev-main": "4.x-dev",
+                    "dev-master": "4.x-dev"
                 }
             },
             "autoload": {
-                "files": [
-                    "libs/contracts/lexer/src/polyfill.php",
-                    "libs/lexer/src/polyfill.php",
-                    "libs/parser/src/polyfill.php"
-                ],
                 "psr-4": {
-                    "Phplrt\\Lexer\\": "libs/lexer/src",
-                    "Phplrt\\Buffer\\": "libs/buffer/src",
-                    "Phplrt\\Parser\\": "libs/parser/src",
-                    "Phplrt\\Source\\": "libs/source/src",
-                    "Phplrt\\Visitor\\": "libs/visitor/src",
-                    "Phplrt\\Compiler\\": "libs/compiler/src",
-                    "Phplrt\\Position\\": "libs/position/src",
-                    "Phplrt\\Exception\\": "libs/exception/src",
-                    "Phplrt\\Contracts\\Ast\\": "libs/contracts/ast/src",
-                    "Phplrt\\Contracts\\Lexer\\": "libs/contracts/lexer/src",
-                    "Phplrt\\Contracts\\Parser\\": "libs/contracts/parser/src",
-                    "Phplrt\\Contracts\\Source\\": "libs/contracts/source/src",
-                    "Phplrt\\Contracts\\Position\\": "libs/contracts/position/src",
-                    "Phplrt\\Contracts\\Exception\\": "libs/contracts/exception/src"
+                    "Phplrt\\Lexer\\": "src"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -108,45 +66,66 @@
                     "email": "nesk@xakep.ru"
                 }
             ],
-            "description": "PHP Language Recognition Tool",
-            "homepage": "https://phplrt.org",
+            "description": "The phplrt lexer library that can be used for scanners implementation using PCRE",
+            "homepage": "https://github.com/phplrt",
+            "keywords": [
+                "lexer",
+                "parsing",
+                "regex",
+                "scanner",
+                "stream",
+                "token",
+                "tokenizer"
+            ],
             "support": {
                 "issues": "https://github.com/phplrt/phplrt/issues",
-                "source": "https://github.com/phplrt/phplrt"
+                "source": "https://github.com/phplrt/lexer"
             },
-            "time": "2025-01-23T21:56:09+00:00"
+            "time": "2026-12-03T20:29:05+00:00",
+            "published-time": "2026-12-03T20:38:40+00:00"
         },
         {
-            "name": "symfony/deprecation-contracts",
-            "version": "v3.8.1",
+            "name": "phplrt/lexer-contracts",
+            "version": "4.2.5",
             "source": {
                 "type": "git",
-                "url": "https://github.com/symfony/deprecation-contracts.git",
-                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3"
+                "url": "https://github.com/phplrt/lexer-contracts.git",
+                "reference": "8724f1da40a9e2366ccd619ad29013ef240b0ff6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/deprecation-contracts/zipball/feb1edf4e546af3b85c5caebe8359a20db230ca3",
-                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3",
+                "url": "https://api.github.com/repos/phplrt/lexer-contracts/zipball/8724f1da40a9e2366ccd619ad29013ef240b0ff6",
+                "reference": "8724f1da40a9e2366ccd619ad29013ef240b0ff6",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.1"
+                "php": "^8.1",
+                "phplrt/source-contracts": "^4.2"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.3",
+                "testo/testo": "^0.10.45"
             },
             "type": "library",
             "extra": {
-                "thanks": {
-                    "url": "https://github.com/symfony/contracts",
-                    "name": "symfony/contracts"
+                "skills": {
+                    "sources": [
+                        {
+                            "ref": "self.version",
+                            "from": "github",
+                            "package": "phplrt/phplrt"
+                        }
+                    ]
                 },
                 "branch-alias": {
-                    "dev-main": "3.8-dev"
+                    "dev-main": "4.x-dev",
+                    "dev-master": "4.x-dev"
                 }
             },
             "autoload": {
-                "files": [
-                    "function.php"
-                ]
+                "psr-4": {
+                    "Phplrt\\Contracts\\Lexer\\": "src"
+                }
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
@@ -154,39 +133,673 @@
             ],
             "authors": [
                 {
-                    "name": "Nicolas Grekas",
-                    "email": "p@tchwork.com"
-                },
-                {
-                    "name": "Symfony Community",
-                    "homepage": "https://symfony.com/contributors"
+                    "name": "Kirill Nesmeyanov",
+                    "email": "nesk@xakep.ru"
                 }
             ],
-            "description": "A generic function and convention to trigger deprecation notices",
-            "homepage": "https://symfony.com",
+            "description": "A set of phplrt lexer abstractions",
+            "homepage": "https://github.com/phplrt",
+            "keywords": [
+                "abstractions",
+                "contracts",
+                "decoupling",
+                "interfaces",
+                "interoperability",
+                "lexer",
+                "parsing",
+                "regex",
+                "standards",
+                "stream",
+                "token",
+                "tokenizer"
+            ],
             "support": {
-                "source": "https://github.com/symfony/deprecation-contracts/tree/v3.8.1"
+                "issues": "https://github.com/phplrt/phplrt/issues",
+                "source": "https://github.com/phplrt/lexer-contracts"
             },
-            "funding": [
-                {
-                    "url": "https://symfony.com/sponsor",
-                    "type": "custom"
+            "time": "2026-12-03T20:29:19+00:00",
+            "published-time": "2026-12-03T20:40:42+00:00"
+        },
+        {
+            "name": "phplrt/parser",
+            "version": "4.2.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phplrt/parser.git",
+                "reference": "9effe5986d5aba3832750e1e14fef38c71e38cb3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phplrt/parser/zipball/9effe5986d5aba3832750e1e14fef38c71e38cb3",
+                "reference": "9effe5986d5aba3832750e1e14fef38c71e38cb3",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "ext-pcre": "*",
+                "php": "^8.1",
+                "phplrt/lexer": "^4.2",
+                "phplrt/parser-contracts": "^4.2",
+                "phplrt/position": "^4.2",
+                "phplrt/source-contracts": "^4.2"
+            },
+            "provide": {
+                "phplrt/parser-contracts-implementation": "^4.0"
+            },
+            "require-dev": {
+                "phplrt/exception": "^4.2",
+                "phplrt/parser-builder": "^4.2",
+                "phplrt/source": "^4.2",
+                "phpstan/phpstan": "^2.3",
+                "testo/testo": "^0.10.45"
+            },
+            "suggest": {
+                "llm/skills": "Delivers the bundled phplrt agent skills into your AI coding assistant",
+                "phplrt/exception": "Renders the syntax errors along with the fragment of the source code they occurred in"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "resources/skills"
                 },
+                "branch-alias": {
+                    "dev-main": "4.x-dev",
+                    "dev-master": "4.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Phplrt\\Parser\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
                 {
-                    "url": "https://github.com/fabpot",
-                    "type": "github"
-                },
-                {
-                    "url": "https://github.com/nicolas-grekas",
-                    "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
-                    "type": "tidelift"
+                    "name": "Kirill Nesmeyanov",
+                    "email": "nesk@xakep.ru"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00",
-            "published-time": "2026-11-04T11:25:34+00:00"
+            "description": "The phplrt parser library",
+            "homepage": "https://github.com/phplrt",
+            "keywords": [
+                "LPeg",
+                "language",
+                "lookahead",
+                "parser",
+                "peg",
+                "php",
+                "tracing"
+            ],
+            "support": {
+                "issues": "https://github.com/phplrt/phplrt/issues",
+                "source": "https://github.com/phplrt/parser"
+            },
+            "time": "2026-12-03T20:35:40+00:00",
+            "published-time": "2026-12-03T20:40:17+00:00"
+        },
+        {
+            "name": "phplrt/parser-contracts",
+            "version": "4.2.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phplrt/parser-contracts.git",
+                "reference": "b148c17e414618a1efe378372ec1ba0f458ecfed"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phplrt/parser-contracts/zipball/b148c17e414618a1efe378372ec1ba0f458ecfed",
+                "reference": "b148c17e414618a1efe378372ec1ba0f458ecfed",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.1",
+                "phplrt/lexer-contracts": "^4.2",
+                "phplrt/source-contracts": "^4.2"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.3",
+                "testo/testo": "^0.10.45"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "sources": [
+                        {
+                            "ref": "self.version",
+                            "from": "github",
+                            "package": "phplrt/phplrt"
+                        }
+                    ]
+                },
+                "branch-alias": {
+                    "dev-main": "4.x-dev",
+                    "dev-master": "4.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Phplrt\\Contracts\\Parser\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kirill Nesmeyanov",
+                    "email": "nesk@xakep.ru"
+                }
+            ],
+            "description": "A set of phplrt parser abstractions",
+            "homepage": "https://github.com/phplrt",
+            "keywords": [
+                "abstractions",
+                "analysis",
+                "contracts",
+                "decoupling",
+                "interfaces",
+                "interoperability",
+                "language",
+                "parser",
+                "php",
+                "standards",
+                "syntax"
+            ],
+            "support": {
+                "issues": "https://github.com/phplrt/phplrt/issues",
+                "source": "https://github.com/phplrt/parser-contracts"
+            },
+            "time": "2026-12-03T20:29:23+00:00",
+            "published-time": "2026-12-03T20:41:18+00:00"
+        },
+        {
+            "name": "phplrt/position",
+            "version": "4.2.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phplrt/position.git",
+                "reference": "a7f3bb3c5eadf5fac32531722a40e7f4e1458199"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phplrt/position/zipball/a7f3bb3c5eadf5fac32531722a40e7f4e1458199",
+                "reference": "a7f3bb3c5eadf5fac32531722a40e7f4e1458199",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.1",
+                "phplrt/position-contracts": "^4.2",
+                "phplrt/position-factory-contracts": "^4.2",
+                "phplrt/source-contracts": "^4.2"
+            },
+            "provide": {
+                "phplrt/position-contracts-implementation": "^4.0",
+                "phplrt/position-factory-contracts-implementation": "^4.0"
+            },
+            "require-dev": {
+                "phplrt/source": "^4.2",
+                "phpstan/phpstan": "^2.3",
+                "testo/testo": "^0.10.45"
+            },
+            "suggest": {
+                "llm/skills": "Delivers the bundled phplrt agent skills into your AI coding assistant"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-main": "4.x-dev",
+                    "dev-master": "4.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Phplrt\\Position\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kirill Nesmeyanov",
+                    "email": "nesk@xakep.ru"
+                }
+            ],
+            "description": "The phplrt position package",
+            "homepage": "https://github.com/phplrt",
+            "keywords": [
+                "analyzing",
+                "column",
+                "line",
+                "location",
+                "offset",
+                "position",
+                "source"
+            ],
+            "support": {
+                "issues": "https://github.com/phplrt/phplrt/issues",
+                "source": "https://github.com/phplrt/position"
+            },
+            "time": "2026-12-03T20:35:55+00:00",
+            "published-time": "2026-12-03T20:41:28+00:00"
+        },
+        {
+            "name": "phplrt/position-contracts",
+            "version": "4.2.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phplrt/position-contracts.git",
+                "reference": "e7a06f8bc957e9102ee7fc395ac3d893255f47df"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phplrt/position-contracts/zipball/e7a06f8bc957e9102ee7fc395ac3d893255f47df",
+                "reference": "e7a06f8bc957e9102ee7fc395ac3d893255f47df",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.1"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.3",
+                "testo/testo": "^0.10.45"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "sources": [
+                        {
+                            "ref": "self.version",
+                            "from": "github",
+                            "package": "phplrt/phplrt"
+                        }
+                    ]
+                },
+                "branch-alias": {
+                    "dev-main": "4.x-dev",
+                    "dev-master": "4.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Phplrt\\Contracts\\Position\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kirill Nesmeyanov",
+                    "email": "nesk@xakep.ru"
+                }
+            ],
+            "description": "A set of phplrt position abstractions",
+            "homepage": "https://github.com/phplrt",
+            "keywords": [
+                "column",
+                "line",
+                "location",
+                "position",
+                "source"
+            ],
+            "support": {
+                "issues": "https://github.com/phplrt/phplrt/issues",
+                "source": "https://github.com/phplrt/position-contracts"
+            },
+            "time": "2026-12-03T20:29:01+00:00",
+            "published-time": "2026-12-03T20:38:41+00:00"
+        },
+        {
+            "name": "phplrt/position-factory-contracts",
+            "version": "4.2.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phplrt/position-factory-contracts.git",
+                "reference": "dcbdf8f62701d48b22870e14b9f463bd652f7dc8"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phplrt/position-factory-contracts/zipball/dcbdf8f62701d48b22870e14b9f463bd652f7dc8",
+                "reference": "dcbdf8f62701d48b22870e14b9f463bd652f7dc8",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.1",
+                "phplrt/position-contracts": "^4.2",
+                "phplrt/source-contracts": "^4.2"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.3",
+                "testo/testo": "^0.10.45"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "sources": [
+                        {
+                            "ref": "self.version",
+                            "from": "github",
+                            "package": "phplrt/phplrt"
+                        }
+                    ]
+                },
+                "branch-alias": {
+                    "dev-main": "4.x-dev",
+                    "dev-master": "4.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Phplrt\\Contracts\\Position\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kirill Nesmeyanov",
+                    "email": "nesk@xakep.ru"
+                }
+            ],
+            "description": "A set of phplrt position factory abstractions",
+            "homepage": "https://github.com/phplrt",
+            "keywords": [
+                "column",
+                "factory",
+                "line",
+                "location",
+                "position",
+                "source"
+            ],
+            "support": {
+                "issues": "https://github.com/phplrt/phplrt/issues",
+                "source": "https://github.com/phplrt/position-factory-contracts"
+            },
+            "time": "2026-12-03T20:29:30+00:00",
+            "published-time": "2026-12-03T20:42:13+00:00"
+        },
+        {
+            "name": "phplrt/runtime",
+            "version": "4.2.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phplrt/runtime.git",
+                "reference": "67e666f7ec523fc5dcd6570b42783e345985a9ac"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phplrt/runtime/zipball/67e666f7ec523fc5dcd6570b42783e345985a9ac",
+                "reference": "67e666f7ec523fc5dcd6570b42783e345985a9ac",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.1",
+                "phplrt/lexer": "self.version",
+                "phplrt/parser": "self.version",
+                "phplrt/source": "self.version"
+            },
+            "type": "metapackage",
+            "extra": {
+                "skills": {
+                    "sources": [
+                        {
+                            "ref": "self.version",
+                            "from": "github",
+                            "package": "phplrt/phplrt"
+                        }
+                    ]
+                },
+                "branch-alias": {
+                    "dev-main": "4.x-dev",
+                    "dev-master": "4.x-dev"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kirill Nesmeyanov",
+                    "email": "nesk@xakep.ru"
+                }
+            ],
+            "description": "A set of phplrt runtime libraries",
+            "homepage": "https://github.com/phplrt",
+            "keywords": [
+                "runtime"
+            ],
+            "support": {
+                "issues": "https://github.com/phplrt/phplrt/issues",
+                "source": "https://github.com/phplrt/runtime"
+            },
+            "time": "2026-12-03T20:29:17+00:00",
+            "published-time": "2026-12-03T20:41:33+00:00"
+        },
+        {
+            "name": "phplrt/source",
+            "version": "4.2.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phplrt/source.git",
+                "reference": "1a268c5fe42c94bce83573aa3b0ef5f37289e38d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phplrt/source/zipball/1a268c5fe42c94bce83573aa3b0ef5f37289e38d",
+                "reference": "1a268c5fe42c94bce83573aa3b0ef5f37289e38d",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.1",
+                "phplrt/source-contracts": "^4.2",
+                "phplrt/source-factory-contracts": "^4.2"
+            },
+            "provide": {
+                "phplrt/source-contracts-implementation": "^4.0",
+                "phplrt/source-factory-contracts-implementation": "^4.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.3",
+                "testo/testo": "^0.10.45"
+            },
+            "suggest": {
+                "llm/skills": "Delivers the bundled phplrt agent skills into your AI coding assistant"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-main": "4.x-dev",
+                    "dev-master": "4.x-dev"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "src/polyfill.php"
+                ],
+                "psr-4": {
+                    "Phplrt\\Source\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kirill Nesmeyanov",
+                    "email": "nesk@xakep.ru"
+                }
+            ],
+            "description": "The phplrt sources package",
+            "homepage": "https://github.com/phplrt",
+            "keywords": [
+                "abstraction",
+                "directory",
+                "file",
+                "file system",
+                "fs",
+                "reader"
+            ],
+            "support": {
+                "issues": "https://github.com/phplrt/phplrt/issues",
+                "source": "https://github.com/phplrt/source"
+            },
+            "time": "2026-12-03T20:29:40+00:00",
+            "published-time": "2026-12-03T20:41:15+00:00"
+        },
+        {
+            "name": "phplrt/source-contracts",
+            "version": "4.2.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phplrt/source-contracts.git",
+                "reference": "9e9a30937f299585ac04b1984a74c68e7794f4d9"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phplrt/source-contracts/zipball/9e9a30937f299585ac04b1984a74c68e7794f4d9",
+                "reference": "9e9a30937f299585ac04b1984a74c68e7794f4d9",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.1"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.3",
+                "testo/testo": "^0.10.45"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "sources": [
+                        {
+                            "ref": "self.version",
+                            "from": "github",
+                            "package": "phplrt/phplrt"
+                        }
+                    ]
+                },
+                "branch-alias": {
+                    "dev-main": "4.x-dev",
+                    "dev-master": "4.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Phplrt\\Contracts\\Source\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kirill Nesmeyanov",
+                    "email": "nesk@xakep.ru"
+                }
+            ],
+            "description": "A set of phplrt source abstractions",
+            "homepage": "https://github.com/phplrt",
+            "keywords": [
+                "disk",
+                "file",
+                "io",
+                "read",
+                "source"
+            ],
+            "support": {
+                "issues": "https://github.com/phplrt/phplrt/issues",
+                "source": "https://github.com/phplrt/source-contracts"
+            },
+            "time": "2026-12-03T20:30:02+00:00",
+            "published-time": "2026-12-03T20:41:13+00:00"
+        },
+        {
+            "name": "phplrt/source-factory-contracts",
+            "version": "4.2.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phplrt/source-factory-contracts.git",
+                "reference": "60427177a28314b7e8402ef34a8b0ffd54b59fa5"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phplrt/source-factory-contracts/zipball/60427177a28314b7e8402ef34a8b0ffd54b59fa5",
+                "reference": "60427177a28314b7e8402ef34a8b0ffd54b59fa5",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.1",
+                "phplrt/source-contracts": "^4.2"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.3",
+                "testo/testo": "^0.10.45"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "sources": [
+                        {
+                            "ref": "self.version",
+                            "from": "github",
+                            "package": "phplrt/phplrt"
+                        }
+                    ]
+                },
+                "branch-alias": {
+                    "dev-main": "4.x-dev",
+                    "dev-master": "4.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Phplrt\\Contracts\\Source\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kirill Nesmeyanov",
+                    "email": "nesk@xakep.ru"
+                }
+            ],
+            "description": "A set of phplrt source factory abstractions",
+            "homepage": "https://github.com/phplrt",
+            "keywords": [
+                "disk",
+                "factory",
+                "file",
+                "io",
+                "read",
+                "source"
+            ],
+            "support": {
+                "issues": "https://github.com/phplrt/phplrt/issues",
+                "source": "https://github.com/phplrt/source-factory-contracts"
+            },
+            "time": "2026-12-03T20:35:57+00:00",
+            "published-time": "2026-12-03T20:40:27+00:00"
         }
     ],
     "packages-dev": [
@@ -2526,6 +3139,299 @@
             },
             "time": "2026-12-26T11:57:00+00:00",
             "published-time": "2026-12-26T11:58:31+00:00"
+        },
+        {
+            "name": "phplrt/compiler",
+            "version": "4.2.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phplrt/compiler.git",
+                "reference": "4961bb926be6e8bfd05ea669c041c7b2d7a6d99c"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phplrt/compiler/zipball/4961bb926be6e8bfd05ea669c041c7b2d7a6d99c",
+                "reference": "4961bb926be6e8bfd05ea669c041c7b2d7a6d99c",
+                "shasum": ""
+            },
+            "require": {
+                "composer-runtime-api": "^2.0",
+                "php": "^8.1",
+                "phplrt/exception": "^4.2",
+                "phplrt/lexer-builder": "^4.2",
+                "phplrt/parser-builder": "^4.2",
+                "phplrt/source": "^4.2",
+                "psr/log": "^3.0",
+                "symfony/console": "^6.4|^7.0|^8.0",
+                "twig/twig": "^3.30"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.3",
+                "testo/testo": "^0.10.45"
+            },
+            "suggest": {
+                "llm/skills": "Delivers the bundled phplrt agent skills into your AI coding assistant"
+            },
+            "bin": [
+                "bin/phplrt"
+            ],
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-main": "4.x-dev",
+                    "dev-master": "4.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Phplrt\\Compiler\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kirill Nesmeyanov",
+                    "email": "nesk@xakep.ru"
+                }
+            ],
+            "description": "The phplrt component for compiling a grammar file into a lexer and a parser",
+            "homepage": "https://github.com/phplrt",
+            "keywords": [
+                "compiler",
+                "generator",
+                "grammar",
+                "lexer",
+                "parser",
+                "pp2"
+            ],
+            "support": {
+                "issues": "https://github.com/phplrt/phplrt/issues",
+                "source": "https://github.com/phplrt/compiler"
+            },
+            "time": "2026-12-03T20:31:26+00:00",
+            "published-time": "2026-12-03T20:38:19+00:00"
+        },
+        {
+            "name": "phplrt/exception",
+            "version": "4.2.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phplrt/exception.git",
+                "reference": "f2b64cb990950905d9a1a0289626f11ece00c8bc"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phplrt/exception/zipball/f2b64cb990950905d9a1a0289626f11ece00c8bc",
+                "reference": "f2b64cb990950905d9a1a0289626f11ece00c8bc",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.1",
+                "phplrt/lexer-contracts": "^4.2",
+                "phplrt/parser-contracts": "^4.2",
+                "phplrt/position": "^4.2",
+                "phplrt/source": "^4.2"
+            },
+            "require-dev": {
+                "ext-intl": "*",
+                "ext-mbstring": "*",
+                "phpstan/phpstan": "^2.3",
+                "testo/testo": "^0.10.45"
+            },
+            "suggest": {
+                "llm/skills": "Delivers the bundled phplrt agent skills into your AI coding assistant"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-main": "4.x-dev",
+                    "dev-master": "4.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Phplrt\\Exception\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kirill Nesmeyanov",
+                    "email": "nesk@xakep.ru"
+                }
+            ],
+            "description": "The phplrt library to display parsing errors",
+            "homepage": "https://github.com/phplrt",
+            "keywords": [
+                "error",
+                "exception",
+                "formatter",
+                "parsing",
+                "printer"
+            ],
+            "support": {
+                "issues": "https://github.com/phplrt/phplrt/issues",
+                "source": "https://github.com/phplrt/exception"
+            },
+            "time": "2026-12-03T20:31:33+00:00",
+            "published-time": "2026-12-03T20:40:52+00:00"
+        },
+        {
+            "name": "phplrt/lexer-builder",
+            "version": "4.2.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phplrt/lexer-builder.git",
+                "reference": "fc3a9c363c206071e5c1d0b9c5c4be58b699b91f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phplrt/lexer-builder/zipball/fc3a9c363c206071e5c1d0b9c5c4be58b699b91f",
+                "reference": "fc3a9c363c206071e5c1d0b9c5c4be58b699b91f",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.1",
+                "phplrt/exception": "^4.2",
+                "phplrt/lexer": "^4.2",
+                "phplrt/source-contracts": "^4.2",
+                "psr/log": "^3.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.3",
+                "testo/testo": "^0.10.45"
+            },
+            "suggest": {
+                "llm/skills": "Delivers the bundled phplrt agent skills into your AI coding assistant"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-main": "4.x-dev",
+                    "dev-master": "4.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Phplrt\\Lexer\\Builder\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kirill Nesmeyanov",
+                    "email": "nesk@xakep.ru"
+                }
+            ],
+            "description": "The phplrt component for assembling a lexer",
+            "homepage": "https://github.com/phplrt",
+            "keywords": [
+                "build",
+                "compiler",
+                "lexer",
+                "parsing",
+                "regex",
+                "scanner",
+                "stream",
+                "token",
+                "tokenizer"
+            ],
+            "support": {
+                "issues": "https://github.com/phplrt/phplrt/issues",
+                "source": "https://github.com/phplrt/lexer-builder"
+            },
+            "time": "2026-12-03T20:32:16+00:00",
+            "published-time": "2026-12-03T20:38:48+00:00"
+        },
+        {
+            "name": "phplrt/parser-builder",
+            "version": "4.2.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phplrt/parser-builder.git",
+                "reference": "da5afeeb0070331a12a50dcc6826d7ec253dc17b"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phplrt/parser-builder/zipball/da5afeeb0070331a12a50dcc6826d7ec253dc17b",
+                "reference": "da5afeeb0070331a12a50dcc6826d7ec253dc17b",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.1",
+                "phplrt/exception": "^4.2",
+                "phplrt/lexer": "^4.2",
+                "phplrt/lexer-builder": "^4.2",
+                "phplrt/parser": "^4.2",
+                "phplrt/source-contracts": "^4.2",
+                "psr/log": "^3.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.3",
+                "testo/testo": "^0.10.45"
+            },
+            "suggest": {
+                "llm/skills": "Delivers the bundled phplrt agent skills into your AI coding assistant"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "resources/skills"
+                },
+                "branch-alias": {
+                    "dev-main": "4.x-dev",
+                    "dev-master": "4.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Phplrt\\Parser\\Builder\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kirill Nesmeyanov",
+                    "email": "nesk@xakep.ru"
+                }
+            ],
+            "description": "The phplrt component for assembling a parser",
+            "homepage": "https://github.com/phplrt",
+            "keywords": [
+                "LPeg",
+                "build",
+                "compiler",
+                "parser",
+                "peg",
+                "regex"
+            ],
+            "support": {
+                "issues": "https://github.com/phplrt/phplrt/issues",
+                "source": "https://github.com/phplrt/parser-builder"
+            },
+            "time": "2026-12-03T20:32:00+00:00",
+            "published-time": "2026-12-03T20:39:29+00:00"
         },
         {
             "name": "phpstan/phpdoc-parser",
@@ -5654,6 +6560,78 @@
             "published-time": "2026-12-16T08:38:58+00:00"
         },
         {
+            "name": "symfony/deprecation-contracts",
+            "version": "v3.8.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/deprecation-contracts.git",
+                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/deprecation-contracts/zipball/feb1edf4e546af3b85c5caebe8359a20db230ca3",
+                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.1"
+            },
+            "type": "library",
+            "extra": {
+                "thanks": {
+                    "url": "https://github.com/symfony/contracts",
+                    "name": "symfony/contracts"
+                },
+                "branch-alias": {
+                    "dev-main": "3.8-dev"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "function.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Nicolas Grekas",
+                    "email": "p@tchwork.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "A generic function and convention to trigger deprecation notices",
+            "homepage": "https://symfony.com",
+            "support": {
+                "source": "https://github.com/symfony/deprecation-contracts/tree/v3.8.1"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-09-16T14:15:10+00:00",
+            "published-time": "2026-11-04T11:25:34+00:00"
+        },
+        {
             "name": "symfony/event-dispatcher",
             "version": "v8.2.1",
             "source": {
@@ -7102,6 +8080,87 @@
             ],
             "time": "2026-12-15T16:58:10+00:00",
             "published-time": "2026-12-16T08:39:13+00:00"
+        },
+        {
+            "name": "twig/twig",
+            "version": "v3.32.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/twigphp/Twig.git",
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/8e37d923b298a6a82023b741ec49db46bf443689",
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.1.0",
+                "symfony/deprecation-contracts": "^2.5|^3",
+                "symfony/polyfill-ctype": "^1.8",
+                "symfony/polyfill-mbstring": "^1.3"
+            },
+            "require-dev": {
+                "php-cs-fixer/shim": "^3.0@stable",
+                "phpstan/phpstan": "^2.0@stable",
+                "psr/container": "^1.0|^2.0",
+                "symfony/phpunit-bridge": "^5.4.9|^6.4|^7.0"
+            },
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "src/Resources/core.php",
+                    "src/Resources/debug.php",
+                    "src/Resources/escaper.php",
+                    "src/Resources/string_loader.php"
+                ],
+                "psr-4": {
+                    "Twig\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Fabien Potencier",
+                    "email": "fabien@symfony.com",
+                    "homepage": "http://fabien.potencier.org",
+                    "role": "Lead Developer"
+                },
+                {
+                    "name": "Twig Team",
+                    "role": "Contributors"
+                },
+                {
+                    "name": "Armin Ronacher",
+                    "email": "armin.ronacher@active-4.com",
+                    "role": "Project Founder"
+                }
+            ],
+            "description": "Twig, the flexible, fast, and secure template language for PHP",
+            "homepage": "https://twig.symfony.com",
+            "keywords": [
+                "templating"
+            ],
+            "support": {
+                "issues": "https://github.com/twigphp/Twig/issues",
+                "source": "https://github.com/twigphp/Twig/tree/v3.32.1"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/twig/twig",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-12-21T07:59:46+00:00",
+            "published-time": "2026-12-21T08:00:16+00:00"
         },
         {
             "name": "vimeo/psalm",
