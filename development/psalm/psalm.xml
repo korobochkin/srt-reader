@@ -17,8 +17,6 @@
         <directory name="tests"/>
         <ignoreFiles>
             <directory name="vendor"/>
-            <directory name="tests/integration/.cache"/>
-            <directory name="tests/unit/.cache"/>
         </ignoreFiles>
     </projectFiles>
     <plugins>
