@@ -18,6 +18,10 @@ services:
     read_only: true
     init: true
     tty: true
+    environment:
+      PHP_IDE_CONFIG: serverName=docker-php-development
+    extra_hosts:
+      - "host.docker.internal:${PHP_XDEBUG_CLIENT_HOST:-127.0.0.1}"
     configs:
       - source: php
         target: /usr/local/etc/php/php.ini
