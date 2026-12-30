@@ -19,21 +19,21 @@ sudo chmod \
   666 \
   composer.json composer.lock
 
-find \
+sudo find \
   development grammar source tests vendor \
   -type f \
   -print0 \
   | \
   xargs -0 sudo chmod 666
 
-find \
+sudo find \
   development grammar source tests vendor \
   -type d \
   -print0 \
   | \
   xargs -0 sudo chmod 777
 
-find \
+sudo find \
   vendor/bin \
   -type f \
   -print0 \
