@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 namespace Korobochkin\SrtReader\Ast;
 
-use Phplrt\Contracts\Ast\NodeInterface;
-
 /**
  * @psalm-api
  */
-class SrtBlockNode implements NodeInterface
+class SrtBlockNode
 {
     private readonly int $index;
     private readonly int $startTime;
@@ -65,7 +63,6 @@ class SrtBlockNode implements NodeInterface
      *
      * @return \EmptyIterator
      */
-    #[\Override]
     public function getIterator(): \Traversable
     {
         return new \EmptyIterator();

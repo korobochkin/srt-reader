@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Korobochkin\SrtReader\Ast;
 
-use Phplrt\Lexer\Token\Composite;
 use Phplrt\Lexer\Token\Token;
 
 /**
@@ -13,7 +12,7 @@ use Phplrt\Lexer\Token\Token;
 class SrtBlockNodeFactory
 {
     /**
-     * @param array{0: Token, 1: Composite, 2: Composite, 3: Token, ...<int, Token>} $children
+     * @param array{0: Token, 1: Token, 2: Token, 3: Token, ...<int, Token>} $children
      * @return SrtBlockNode
      * @throws \InvalidArgumentException
      */
@@ -23,13 +22,13 @@ class SrtBlockNodeFactory
             throw new \InvalidArgumentException('Invalid $children structure: expected at least 4 elements but got ' . $childrenCounter);
         }
         return new SrtBlockNode(
-            (int) $children[0]->getValue(),
+            (int) (string) $children[0],
             self::createTime($children[1]),
             self::createTime($children[2]),
             implode(
                 ' ',
                 array_map(
-                    static fn(Token $token) => trim($token->getValue()),
+                    static fn(Token $token) => trim((string) $token),
                     \array_slice($children, 3),
                 ),
             ),
@@ -37,16 +36,16 @@ class SrtBlockNodeFactory
     }
 
     /**
-     * @param Composite $time
+     * @param Token $time
      * @return int
      * @psalm-suppress PossiblyNullReference 4 elements guaranteed by grammar
      */
-    public static function createTime(Composite $time): int
+    public static function createTime(Token $time): int
     {
         return
-            ((int) $time[0]->getValue() * 3600000) // hours
-            + ((int) $time[1]->getValue() * 60000) // minutes
-            + ((int) $time[2]->getValue() * 1000) // seconds
-            + (int) $time[3]->getValue(); // milliseconds
+            ((int) $time->captures[0] * 3600000) // hours
+            + ((int) $time->captures[1] * 60000) // minutes
+            + ((int) $time->captures[2] * 1000) // seconds
+            + (int) $time->captures[3]; // milliseconds
     }
 }

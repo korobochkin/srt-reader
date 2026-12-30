@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Korobochkin\SrtReader;
 
+use Korobochkin\SrtReader\Ast\SrtBlockNode;
+use Korobochkin\SrtReader\Ast\SrtDocumentNode;
+
 interface_exists(\Phplrt\Contracts\Source\Exception\SourceExceptionInterface::class);
 interface_exists(\Phplrt\Contracts\Source\ReadableInterface::class);
 interface_exists(\Phplrt\Contracts\Source\FileInterface::class);
@@ -19,7 +22,7 @@ interface_exists(\Phplrt\Contracts\Parser\Exception\ParserExceptionInterface::cl
 interface_exists(\Phplrt\Contracts\Parser\Exception\RuntimeExceptionInterface::class);
 
 /**
- * @template TResult of mixed = mixed
+ * @template TResult of SrtDocumentNode
  *
  * @template-implements \Phplrt\Contracts\Parser\ParserInterface<TResult>
  */
@@ -177,17 +180,17 @@ readonly class SrtParser implements \Phplrt\Contracts\Parser\ParserInterface
         );
     }
 
-    public function parse(\Phplrt\Contracts\Source\ReadableInterface $source): mixed
+    public function parse(\Phplrt\Contracts\Source\ReadableInterface $source): SrtDocumentNode
     {
         return $this->parser->parse($source);
     }
 
-    private static function reduceDocument(\Phplrt\Parser\Context $ctx, mixed $children): mixed
+    private static function reduceDocument(\Phplrt\Parser\Context $ctx, mixed $children): SrtDocumentNode
     {
         return \Korobochkin\SrtReader\Ast\SrtDocumentNodeFactory::create($children);
     }
 
-    private static function reduceBlock(\Phplrt\Parser\Context $ctx, mixed $children): mixed
+    private static function reduceBlock(\Phplrt\Parser\Context $ctx, mixed $children): SrtBlockNode
     {
         return \Korobochkin\SrtReader\Ast\SrtBlockNodeFactory::create($children);
     }
