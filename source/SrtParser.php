@@ -4,90 +4,191 @@ declare(strict_types=1);
 
 namespace Korobochkin\SrtReader;
 
-use Korobochkin\SrtReader\Ast\SrtDocumentNode;
-use Phplrt\Contracts\Lexer\LexerInterface;
-use Phplrt\Contracts\Parser\ParserInterface;
-use Phplrt\Lexer\Lexer;
-use Phplrt\Parser\Parser;
-use Phplrt\Parser\ParserConfigsInterface;
-use Phplrt\Source\Source;
+interface_exists(\Phplrt\Contracts\Source\Exception\SourceExceptionInterface::class);
+interface_exists(\Phplrt\Contracts\Source\ReadableInterface::class);
+interface_exists(\Phplrt\Contracts\Source\FileInterface::class);
+interface_exists(\Phplrt\Contracts\Lexer\ChannelInterface::class);
+interface_exists(\Phplrt\Contracts\Lexer\TokenInterface::class);
+interface_exists(\Phplrt\Contracts\Lexer\LexerInterface::class);
+interface_exists(\Phplrt\Contracts\Lexer\Exception\LexerExceptionInterface::class);
+interface_exists(\Phplrt\Contracts\Lexer\Exception\RuntimeExceptionInterface::class);
+enum_exists(\Phplrt\Contracts\Lexer\Channel::class);
+class_exists(\Phplrt\Contracts\Lexer\UserDefinedChannel::class);
+interface_exists(\Phplrt\Contracts\Parser\ParserInterface::class);
+interface_exists(\Phplrt\Contracts\Parser\Exception\ParserExceptionInterface::class);
+interface_exists(\Phplrt\Contracts\Parser\Exception\RuntimeExceptionInterface::class);
 
 /**
- * @psalm-api
+ * @template TResult of mixed = mixed
+ *
+ * @template-implements \Phplrt\Contracts\Parser\ParserInterface<TResult>
  */
-class SrtParser
+readonly class SrtParser implements \Phplrt\Contracts\Parser\ParserInterface
 {
-    /** @psalm-suppress UnusedProperty */
-    private LexerInterface $lexer;
+    /** @var int */
+    public const int T_BOM = 0;
+    /** @var int */
+    public const int T_TIMECODE = 1;
+    /** @var int */
+    public const int T_ARROW = 2;
+    /** @var int */
+    public const int T_INDEX = 3;
+    /** @var int */
+    public const int T_BLANK = 4;
+    /** @var int */
+    public const int T_NEWLINE = 5;
+    /** @var int */
+    public const int T_TEXT = 6;
 
+    /** @var array<int, non-empty-string> */
+    private const array PARSER_EXPECTATIONS = array(
+        'T_BOM',
+        'T_TIMECODE',
+        'T_ARROW',
+        'T_INDEX',
+        'T_BLANK',
+        'T_NEWLINE',
+        'T_TEXT',
+        '/[^\\s]++/',
+    );
+
+    /** @var array<int, bool> */
+    private const array PARSER_KEPT_TABLE = array(
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+    );
+
+    /** @var array<int, array<int, true>|null> */
+    private const array PARSER_START_PREDICTION_TABLE = array(
+        null,
+        array(
+            3 => true,
+        ),
+        array(
+            3 => true,
+        ),
+        array(
+            5 => true,
+        ),
+        array(
+            1 => true,
+        ),
+        array(
+            2 => true,
+        ),
+        array(
+            6 => true,
+        ),
+        array(
+            6 => true,
+        ),
+        array(
+            6 => true,
+        ),
+        null,
+        null,
+        array(
+            4 => true,
+        ),
+    );
+
+    /** @var array<int, list<int>> */
+    private const array PARSER_SEQUENCE_PREDICTION_TABLE = array(
+        1 => array(
+            2,
+            3,
+            4,
+            5,
+            4,
+            3,
+            6,
+            -12,
+        ),
+        7 => array(
+            8,
+            -4,
+        ),
+    );
 
     /**
-     * @var ParserInterface<SrtDocumentNode>
+     * @var \Phplrt\Parser\Parser<TResult>
      */
-    private ParserInterface $parser;
+    protected \Phplrt\Parser\Parser $parser;
 
-    /**
-    * @param array{
-    *     initial: array-key,
-    *     tokens: array{
-    *       default: array<non-empty-string, non-empty-string>
-    *     },
-    *     skip: list<non-empty-string>,
-    *     grammar: array<array-key, \Phplrt\Parser\Grammar\RuleInterface>,
-    *     reducers: array{
-    *        Block: callable(\Phplrt\Parser\Context, array{0: \Phplrt\Lexer\Token\Token, 1: \Phplrt\Lexer\Token\Composite, 2: \Phplrt\Lexer\Token\Composite, 3: \Phplrt\Lexer\Token\Token, ...<int, \Phplrt\Lexer\Token\Token>}):\Korobochkin\SrtReader\Ast\SrtBlockNode,
-    *        Document: callable(\Phplrt\Parser\Context, list<\Korobochkin\SrtReader\Ast\SrtBlockNode>):\Korobochkin\SrtReader\Ast\SrtDocumentNode
-    *     },
-    *     transitions?: array<array-key, mixed>
-    * } $config
-    */
-    public function __construct(array $config)
+    protected readonly \Phplrt\Contracts\Lexer\LexerInterface $lexer;
+
+    public function __construct()
     {
-        \assert(isset($config['tokens']['default']), 'Missing "tokens.default" in config');
-
-        $this->lexer = new Lexer(
-            $config['tokens']['default'],
-            $config['skip'],
+        $this->lexer = new \Phplrt\Lexer\Lexer(
+            pattern: '/\\G(?|(?:(?:\\x{FEFF})(*MARK:0))|(?:(?:(\\d{2})[,.:，．。：](\\d{2})[,.:，．。：](\\d{2})[,.:，．。：](\\d{3}))(*MARK:1))|(?:(?:\\h*-->\\h*)(*MARK:2))|(?:(?:(?<=^)\\d+(?=\\r?\\n))(*MARK:3))|(?:(?:\\r?\\n\\r?\\n)(*MARK:4))|(?:(?:\\r?\\n)(*MARK:5))|(?:(?:(?<=^)[^\\r\\n]+)(*MARK:6))|(?:(?:[^\\s]++)(*MARK:7)))/Ssum',
+            channels: array(
+                'Hidden',
+                7 => 'Unknown',
+            ),
+            names: array(
+                'T_BOM',
+                'T_TIMECODE',
+                'T_ARROW',
+                'T_INDEX',
+                'T_BLANK',
+                'T_NEWLINE',
+                'T_TEXT',
+            ),
+            subgroups: array(
+                1 => 4,
+            ),
         );
-        $this->parser = new Parser(
-            $this->lexer,
-            $config['grammar'],
-            array(
-                ParserConfigsInterface::CONFIG_INITIAL_RULE => $config['initial'],
-                ParserConfigsInterface::CONFIG_AST_BUILDER => $config['reducers'],
-            )
+
+        $this->parser = new \Phplrt\Parser\Parser(
+            lexer: $this->lexer,
+            grammar: array(
+                new \Phplrt\Parser\Grammar\Repetition(1, 0, \INF),
+                new \Phplrt\Parser\Grammar\Concatenation(array(2, 3, 4, 5, 4, 3, 6, 10)),
+                new \Phplrt\Parser\Grammar\Lexeme(self::T_INDEX, true),
+                new \Phplrt\Parser\Grammar\Lexeme(self::T_NEWLINE, false),
+                new \Phplrt\Parser\Grammar\Lexeme(self::T_TIMECODE, true),
+                new \Phplrt\Parser\Grammar\Lexeme(self::T_ARROW, false),
+                new \Phplrt\Parser\Grammar\Repetition(7, 1, \INF),
+                new \Phplrt\Parser\Grammar\Concatenation(array(8, 9)),
+                new \Phplrt\Parser\Grammar\Lexeme(self::T_TEXT, true),
+                new \Phplrt\Parser\Grammar\Optional(3),
+                new \Phplrt\Parser\Grammar\Optional(11),
+                new \Phplrt\Parser\Grammar\Lexeme(self::T_BLANK, false),
+            ),
+            initial: 0,
+            reducers: array(
+                0 => self::reduceDocument(...),
+                1 => self::reduceBlock(...),
+            ),
+            expectations: self::PARSER_EXPECTATIONS,
+            kept: self::PARSER_KEPT_TABLE,
+            startPrediction: self::PARSER_START_PREDICTION_TABLE,
+            sequencePrediction: self::PARSER_SEQUENCE_PREDICTION_TABLE,
         );
     }
 
-    /**
-     * @param string|resource $source The SRT content as a string, or a file resource
-     * @return SrtDocumentNode
-     * @throws \RuntimeException
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
-     */
-    public function parse($source): SrtDocumentNode
+    public function parse(\Phplrt\Contracts\Source\ReadableInterface $source): mixed
     {
-        /**
-         * Convert stream resources to strings to avoid an infinite loop bug in phplrt.
-         * When parsing fails with a stream resource, phplrt's PositionFactory tries to
-         * read from the stream to create error messages, but the stream position is at
-         * EOF after lexing, causing an infinite loop in the fread() loop.
-         *
-         * @see \Phplrt\Position\PositionFactory::createFromOffset
-         */
-        if (\is_resource($source) && get_resource_type($source) === 'stream') {
-            $source = stream_get_contents($source);
-            if ($source === false) {
-                throw new \RuntimeException('Failed to read stream content');
-            }
-        }
+        return $this->parser->parse($source);
+    }
 
-        $result = $this->parser->parse(Source::new($source));
+    private static function reduceDocument(\Phplrt\Parser\Context $ctx, mixed $children): mixed
+    {
+        return \Korobochkin\SrtReader\Ast\SrtDocumentNodeFactory::create($children);
+    }
 
-        \assert($result instanceof SrtDocumentNode);
-
-        return $result;
+    private static function reduceBlock(\Phplrt\Parser\Context $ctx, mixed $children): mixed
+    {
+        return \Korobochkin\SrtReader\Ast\SrtBlockNodeFactory::create($children);
     }
 }
