@@ -18,7 +18,7 @@ try {
         ->generate()
         ->withNamespaceName('Korobochkin\SrtReader')
         ->withClassName('SrtGrammar')
-        ->save(__DIR__ . '/../../grammar/srt.php');
+        ->save(__DIR__ . '/../../grammar/SrtParser.php');
 } catch (\Exception $exception) {
     $isError = true;
     echo 'Error: ' . $exception->getMessage() . \PHP_EOL;
