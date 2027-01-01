@@ -44,7 +44,7 @@ class TokenFactory
      */
     protected static function getName(int $id): string
     {
-        if (!self::$names) {
+        if (!isset(self::$names)) {
             self::prepareNames();
         }
         $name = array_search(

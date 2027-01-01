@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Korobochkin\SrtReader\Tests\Unit\TestCases;
 
 use Korobochkin\SrtReader\Ast\SrtDocumentNode;
-use Korobochkin\SrtReader\SrtGrammar;
 use Korobochkin\SrtReader\SrtParser;
+use Phplrt\Contracts\Parser\Exception\ParserExceptionInterface;
+use Phplrt\Source\ResourceSource;
+use Phplrt\Source\StringSource;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\TestCase;
 
@@ -18,7 +20,7 @@ final class SrtParserTest extends TestCase
     #[\Override]
     protected function setUp(): void
     {
-        $this->parser = new SrtParser(SrtGrammar::getGrammar());
+        $this->parser = new SrtParser();
     }
 
     /**
@@ -31,7 +33,7 @@ final class SrtParserTest extends TestCase
      */
     public function testParseReturnsDocumentNode(): void
     {
-        $srt = "1\n00:00:00,000 --> 00:00:01,000\nHello world\n";
+        $srt = new StringSource("1\n00:00:00,000 --> 00:00:01,000\nHello world\n");
 
         $result = $this->parser->parse($srt);
 
@@ -48,7 +50,7 @@ final class SrtParserTest extends TestCase
      */
     public function testParseEmptyStringReturnsEmptyDocument(): void
     {
-        $result = $this->parser->parse('');
+        $result = $this->parser->parse(new StringSource(''));
 
         self::assertCount(0, $result);
     }
@@ -63,7 +65,7 @@ final class SrtParserTest extends TestCase
      */
     public function testParseSingleBlock(): void
     {
-        $srt = "1\n00:00:00,000 --> 00:00:01,000\nHello world\n";
+        $srt = new StringSource("1\n00:00:00,000 --> 00:00:01,000\nHello world\n");
 
         $result = $this->parser->parse($srt);
 
@@ -80,7 +82,7 @@ final class SrtParserTest extends TestCase
      */
     public function testParseMultipleBlocks(): void
     {
-        $srt = "1\n00:00:00,000 --> 00:00:01,000\nFirst\n\n2\n00:00:02,000 --> 00:00:03,000\nSecond\n";
+        $srt = new StringSource("1\n00:00:00,000 --> 00:00:01,000\nFirst\n\n2\n00:00:02,000 --> 00:00:03,000\nSecond\n");
 
         $result = $this->parser->parse($srt);
 
@@ -97,7 +99,7 @@ final class SrtParserTest extends TestCase
      */
     public function testParsedBlockHasCorrectIndex(): void
     {
-        $srt = "42\n00:00:00,000 --> 00:00:01,000\nTest\n";
+        $srt = new StringSource("42\n00:00:00,000 --> 00:00:01,000\nTest\n");
 
         $result = $this->parser->parse($srt);
 
@@ -115,7 +117,7 @@ final class SrtParserTest extends TestCase
      */
     public function testParsedBlockHasCorrectStartTime(): void
     {
-        $srt = "1\n01:23:45,678 --> 00:00:01,000\nTest\n";
+        $srt = new StringSource("1\n01:23:45,678 --> 00:00:01,000\nTest\n");
 
         $result = $this->parser->parse($srt);
 
@@ -134,7 +136,7 @@ final class SrtParserTest extends TestCase
      */
     public function testParsedBlockHasCorrectEndTime(): void
     {
-        $srt = "1\n00:00:00,000 --> 02:34:56,789\nTest\n";
+        $srt = new StringSource("1\n00:00:00,000 --> 02:34:56,789\nTest\n");
 
         $result = $this->parser->parse($srt);
 
@@ -153,7 +155,7 @@ final class SrtParserTest extends TestCase
      */
     public function testParsedBlockHasCorrectText(): void
     {
-        $srt = "1\n00:00:00,000 --> 00:00:01,000\nHello world\n";
+        $srt = new StringSource("1\n00:00:00,000 --> 00:00:01,000\nHello world\n");
 
         $result = $this->parser->parse($srt);
 
@@ -178,7 +180,7 @@ final class SrtParserTest extends TestCase
             fwrite($stream, $srt);
             rewind($stream);
 
-            $result = $this->parser->parse($stream);
+            $result = $this->parser->parse(new ResourceSource($stream));
 
             self::assertCount(1, $result);
             $blocks = iterator_to_array($result);
@@ -207,7 +209,7 @@ final class SrtParserTest extends TestCase
             $stream = fopen('php://memory', 'r+');
             self::assertIsResource($stream);
 
-            $result = $this->parser->parse($stream);
+            $result = $this->parser->parse(new ResourceSource($stream));
 
             self::assertCount(0, $result);
         } finally {
@@ -232,7 +234,7 @@ final class SrtParserTest extends TestCase
     {
         $srt = "1\r\n00:00:00,000 --> 00:00:01,000\r\nWindows line endings\r\n";
 
-        $result = $this->parser->parse($srt);
+        $result = $this->parser->parse(new StringSource($srt));
 
         self::assertCount(1, $result);
         $blocks = iterator_to_array($result);
@@ -251,7 +253,7 @@ final class SrtParserTest extends TestCase
     {
         $srt = "1\n00:00:00,000 --> 00:00:01,000\nFirst line\nSecond line\n";
 
-        $result = $this->parser->parse($srt);
+        $result = $this->parser->parse(new StringSource($srt));
 
         $blocks = iterator_to_array($result);
         self::assertSame('First line Second line', $blocks[0]->getText());
@@ -269,7 +271,7 @@ final class SrtParserTest extends TestCase
     {
         $srt = "1\n00:00:01.500 --> 00:00:02.750\nPeriod separator\n";
 
-        $result = $this->parser->parse($srt);
+        $result = $this->parser->parse(new StringSource($srt));
 
         $blocks = iterator_to_array($result);
         self::assertSame(1500, $blocks[0]->getStartTime());
@@ -288,7 +290,7 @@ final class SrtParserTest extends TestCase
     {
         $srt = "1\n00:00:00,000 --> 00:00:01,000\n日本語テキスト\n";
 
-        $result = $this->parser->parse($srt);
+        $result = $this->parser->parse(new StringSource($srt));
 
         $blocks = iterator_to_array($result);
         self::assertSame('日本語テキスト', $blocks[0]->getText());
@@ -306,7 +308,7 @@ final class SrtParserTest extends TestCase
     {
         $srt = "1\n00:00:00,000 --> 00:00:01,000\n<i>Italic text</i>\n";
 
-        $result = $this->parser->parse($srt);
+        $result = $this->parser->parse(new StringSource($srt));
 
         $blocks = iterator_to_array($result);
         self::assertSame('<i>Italic text</i>', $blocks[0]->getText());
@@ -322,8 +324,8 @@ final class SrtParserTest extends TestCase
      */
     public function testParseThrowsExceptionForInvalidSrt(): void
     {
-        $this->expectException(\Phplrt\Contracts\Parser\ParserExceptionInterface::class);
+        $this->expectException(ParserExceptionInterface::class);
 
-        $this->parser->parse("invalid srt content without proper format");
+        $this->parser->parse(new StringSource("invalid srt content without proper format"));
     }
 }

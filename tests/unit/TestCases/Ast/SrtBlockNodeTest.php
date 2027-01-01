@@ -6,24 +6,12 @@ namespace Korobochkin\SrtReader\Tests\Unit\TestCases\Ast;
 
 use Korobochkin\SrtReader\Ast\SrtBlockNode;
 use Korobochkin\SrtReader\Tests\Unit\DataProviders\Ast\SrtBlockNodeDataProvider;
-use Phplrt\Contracts\Ast\NodeInterface;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\TestCase;
 
 #[Attributes\CoversClass(SrtBlockNode::class)]
 final class SrtBlockNodeTest extends TestCase
 {
-    /**
-     * @return void
-     * @throws \PHPUnit\Framework\Exception
-     */
-    public function testImplementsNodeInterface(): void
-    {
-        $node = new SrtBlockNode(1, 0, 1000, 'test');
-
-        self::assertInstanceOf(NodeInterface::class, $node);
-    }
-
     /**
      * @return void
      * @throws \PHPUnit\Framework\Exception

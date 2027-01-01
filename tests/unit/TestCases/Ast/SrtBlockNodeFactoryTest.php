@@ -6,8 +6,9 @@ namespace Korobochkin\SrtReader\Tests\Unit\TestCases\Ast;
 
 use Korobochkin\SrtReader\Ast\SrtBlockNode;
 use Korobochkin\SrtReader\Ast\SrtBlockNodeFactory;
-use Korobochkin\SrtReader\Tests\Unit\Utilities\TimeCompositeFactory;
-use Phplrt\Lexer\Token\Token;
+use Korobochkin\SrtReader\SrtParser;
+use Korobochkin\SrtReader\Tests\Unit\Utilities\TimeTokenFactory;
+use Korobochkin\SrtReader\Tests\Unit\Utilities\TokenFactory;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\TestCase;
 
@@ -22,10 +23,10 @@ final class SrtBlockNodeFactoryTest extends TestCase
     public function testCreateReturnsBlockNode(): void
     {
         $children = array(
-            new Token('T_INDEX', '1', 0),
-            TimeCompositeFactory::createTimeComposite(0, 0, 1, 0),
-            TimeCompositeFactory::createTimeComposite(0, 0, 2, 0),
-            new Token('T_TEXT', 'Hello world', 0),
+            TokenFactory::create(SrtParser::T_INDEX, '0'),
+            TimeTokenFactory::createTime(0, 0, 1, 0),
+            TimeTokenFactory::createTime(0, 0, 2, 0),
+            TokenFactory::create(SrtParser::T_TEXT, 'Hello world'),
         );
 
         $result = SrtBlockNodeFactory::create($children);
@@ -43,10 +44,10 @@ final class SrtBlockNodeFactoryTest extends TestCase
     public function testCreateParsesIndexCorrectly(int $index): void
     {
         $children = array(
-            new Token('T_INDEX', (string) $index, 0),
-            TimeCompositeFactory::createTimeComposite(0, 0, 0, 0),
-            TimeCompositeFactory::createTimeComposite(0, 0, 0, 0),
-            new Token('T_TEXT', 'Hello world', 0),
+            TokenFactory::create(SrtParser::T_INDEX, (string) $index),
+            TimeTokenFactory::createTime(0, 0, 0, 0),
+            TimeTokenFactory::createTime(0, 0, 0, 0),
+            TokenFactory::create(SrtParser::T_TEXT, 'Hello world'),
         );
 
         $result = SrtBlockNodeFactory::create($children);
@@ -74,10 +75,10 @@ final class SrtBlockNodeFactoryTest extends TestCase
     public function testCreateParsesStartTimeCorrectly(): void
     {
         $children = array(
-            new Token('T_INDEX', '1', 0),
-            TimeCompositeFactory::createTimeComposite(1, 23, 45, 678),
-            TimeCompositeFactory::createTimeComposite(0, 0, 0, 0),
-            new Token('T_TEXT', 'Hello world', 0),
+            TokenFactory::create(SrtParser::T_INDEX, '1'),
+            TimeTokenFactory::createTime(1, 23, 45, 678),
+            TimeTokenFactory::createTime(0, 0, 0, 0),
+            TokenFactory::create(SrtParser::T_TEXT, 'Hello world'),
         );
 
         $result = SrtBlockNodeFactory::create($children);
@@ -94,10 +95,10 @@ final class SrtBlockNodeFactoryTest extends TestCase
     public function testCreateParsesEndTimeCorrectly(): void
     {
         $children = array(
-            new Token('T_INDEX', '1', 0),
-            TimeCompositeFactory::createTimeComposite(0, 0, 0, 0),
-            TimeCompositeFactory::createTimeComposite(2, 34, 56, 789),
-            new Token('T_TEXT', 'Hello world', 0),
+            TokenFactory::create(SrtParser::T_INDEX, '1'),
+            TimeTokenFactory::createTime(0, 0, 0, 0),
+            TimeTokenFactory::createTime(2, 34, 56, 789),
+            TokenFactory::create(SrtParser::T_TEXT, 'Hello world'),
         );
 
         $result = SrtBlockNodeFactory::create($children);
@@ -114,10 +115,10 @@ final class SrtBlockNodeFactoryTest extends TestCase
     public function testCreateParsesSingleTextToken(): void
     {
         $children = array(
-            new Token('T_INDEX', '1', 0),
-            TimeCompositeFactory::createTimeComposite(0, 0, 0, 0),
-            TimeCompositeFactory::createTimeComposite(0, 0, 0, 0),
-            new Token('T_TEXT', 'Hello world', 0),
+            TokenFactory::create(SrtParser::T_INDEX, '1'),
+            TimeTokenFactory::createTime(0, 0, 0, 0),
+            TimeTokenFactory::createTime(0, 0, 0, 0),
+            TokenFactory::create(SrtParser::T_TEXT, 'Hello world'),
         );
 
         $result = SrtBlockNodeFactory::create($children);
@@ -133,12 +134,12 @@ final class SrtBlockNodeFactoryTest extends TestCase
     public function testCreateConcatenatesMultipleTextTokens(): void
     {
         $children = array(
-            new Token('T_INDEX', '1', 0),
-            TimeCompositeFactory::createTimeComposite(0, 0, 0, 0),
-            TimeCompositeFactory::createTimeComposite(0, 0, 0, 0),
-            new Token('T_TEXT', 'First line', 0),
-            new Token('T_TEXT', 'Second line', 0),
-            new Token('T_TEXT', 'Third line', 0),
+            TokenFactory::create(SrtParser::T_INDEX, '1'),
+            TimeTokenFactory::createTime(0, 0, 0, 0),
+            TimeTokenFactory::createTime(0, 0, 0, 0),
+            TokenFactory::create(SrtParser::T_TEXT, 'First line'),
+            TokenFactory::create(SrtParser::T_TEXT, 'Second line'),
+            TokenFactory::create(SrtParser::T_TEXT, 'Third line'),
         );
 
         $result = SrtBlockNodeFactory::create($children);
@@ -154,11 +155,11 @@ final class SrtBlockNodeFactoryTest extends TestCase
     public function testCreateTrimsTextTokenValues(): void
     {
         $children = array(
-            new Token('T_INDEX', '1', 0),
-            TimeCompositeFactory::createTimeComposite(0, 0, 0, 0),
-            TimeCompositeFactory::createTimeComposite(0, 0, 0, 0),
-            new Token('T_TEXT', '  Hello  ', 0),
-            new Token('T_TEXT', '  World  ', 0),
+            TokenFactory::create(SrtParser::T_INDEX, '1'),
+            TimeTokenFactory::createTime(0, 0, 0, 0),
+            TimeTokenFactory::createTime(0, 0, 0, 0),
+            TokenFactory::create(SrtParser::T_TEXT, '  Hello  '),
+            TokenFactory::create(SrtParser::T_TEXT, '  World  '),
         );
 
         $result = SrtBlockNodeFactory::create($children);
@@ -190,9 +191,9 @@ final class SrtBlockNodeFactoryTest extends TestCase
     public function testCreateThrowsExceptionForTooFewElements(): void
     {
         $children = array(
-            new Token('T_INDEX', '1', 0),
-            TimeCompositeFactory::createTimeComposite(0, 0, 0, 0),
-            TimeCompositeFactory::createTimeComposite(0, 0, 0, 0),
+            TokenFactory::create(SrtParser::T_INDEX, '1'),
+            TimeTokenFactory::createTime(0, 0, 0, 0),
+            TimeTokenFactory::createTime(0, 0, 0, 0),
         );
 
         $this->expectException(\InvalidArgumentException::class);
@@ -209,7 +210,7 @@ final class SrtBlockNodeFactoryTest extends TestCase
      */
     public function testCreateTimeCalculatesMillisecondsCorrectly(): void
     {
-        $time = TimeCompositeFactory::createTimeComposite(1, 30, 45, 500);
+        $time = TimeTokenFactory::createTime(1, 30, 45, 500);
 
         $result = SrtBlockNodeFactory::createTime($time);
 
@@ -224,7 +225,7 @@ final class SrtBlockNodeFactoryTest extends TestCase
      */
     public function testCreateTimeWithZeroValues(): void
     {
-        $time = TimeCompositeFactory::createTimeComposite(0, 0, 0, 0);
+        $time = TimeTokenFactory::createTime(0, 0, 0, 0);
 
         $result = SrtBlockNodeFactory::createTime($time);
 
@@ -238,7 +239,7 @@ final class SrtBlockNodeFactoryTest extends TestCase
      */
     public function testCreateTimeWithMaximumValues(): void
     {
-        $time = TimeCompositeFactory::createTimeComposite(99, 59, 59, 999);
+        $time = TimeTokenFactory::createTime(99, 59, 59, 999);
 
         $result = SrtBlockNodeFactory::createTime($time);
 
@@ -263,7 +264,7 @@ final class SrtBlockNodeFactoryTest extends TestCase
         int $milliseconds,
         int $expected,
     ): void {
-        $time = TimeCompositeFactory::createTimeComposite($hours, $minutes, $seconds, $milliseconds);
+        $time = TimeTokenFactory::createTime($hours, $minutes, $seconds, $milliseconds);
 
         $result = SrtBlockNodeFactory::createTime($time);
 
