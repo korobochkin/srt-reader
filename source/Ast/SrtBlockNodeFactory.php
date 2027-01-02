@@ -22,13 +22,13 @@ class SrtBlockNodeFactory
             throw new \InvalidArgumentException('Invalid $children structure: expected at least 4 elements but got ' . $childrenCounter);
         }
         return new SrtBlockNode(
-            (int) (string) $children[0],
+            (int) $children[0]->value,
             self::createTime($children[1]),
             self::createTime($children[2]),
             implode(
                 ' ',
                 array_map(
-                    static fn(Token $token) => trim((string) $token),
+                    static fn(Token $token) => trim((string) $token->value),
                     \array_slice($children, 3),
                 ),
             ),
