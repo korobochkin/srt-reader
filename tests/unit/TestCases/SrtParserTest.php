@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Korobochkin\SrtReader\Tests\Unit\TestCases;
 
+use Korobochkin\SrtReader\Ast\SrtBlockNode;
 use Korobochkin\SrtReader\Ast\SrtDocumentNode;
 use Korobochkin\SrtReader\SrtParser;
 use Phplrt\Contracts\Parser\Exception\ParserExceptionInterface;
@@ -26,9 +27,6 @@ final class SrtParserTest extends TestCase
     /**
      * @return void
      * @throws \PHPUnit\Framework\Exception
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
      * @throws \RuntimeException
      */
     public function testParseReturnsDocumentNode(): void
@@ -43,9 +41,6 @@ final class SrtParserTest extends TestCase
     /**
      * @return void
      * @throws \PHPUnit\Framework\ExpectationFailedException
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
      * @throws \RuntimeException
      */
     public function testParseEmptyStringReturnsEmptyDocument(): void
@@ -58,9 +53,6 @@ final class SrtParserTest extends TestCase
     /**
      * @return void
      * @throws \PHPUnit\Framework\ExpectationFailedException
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
      * @throws \RuntimeException
      */
     public function testParseSingleBlock(): void
@@ -75,9 +67,6 @@ final class SrtParserTest extends TestCase
     /**
      * @return void
      * @throws \PHPUnit\Framework\ExpectationFailedException
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
      * @throws \RuntimeException
      */
     public function testParseMultipleBlocks(): void
@@ -92,9 +81,6 @@ final class SrtParserTest extends TestCase
     /**
      * @return void
      * @throws \PHPUnit\Framework\ExpectationFailedException
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
      * @throws \RuntimeException
      */
     public function testParsedBlockHasCorrectIndex(): void
@@ -110,9 +96,6 @@ final class SrtParserTest extends TestCase
     /**
      * @return void
      * @throws \PHPUnit\Framework\ExpectationFailedException
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
      * @throws \RuntimeException
      */
     public function testParsedBlockHasCorrectStartTime(): void
@@ -129,9 +112,6 @@ final class SrtParserTest extends TestCase
     /**
      * @return void
      * @throws \PHPUnit\Framework\ExpectationFailedException
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
      * @throws \RuntimeException
      */
     public function testParsedBlockHasCorrectEndTime(): void
@@ -140,6 +120,9 @@ final class SrtParserTest extends TestCase
 
         $result = $this->parser->parse($srt);
 
+        /**
+         * @var $blocks SrtBlockNode[]
+         */
         $blocks = iterator_to_array($result);
         // 2*3600000 + 34*60000 + 56*1000 + 789 = 9296789
         self::assertSame(9296789, $blocks[0]->getEndTime());
@@ -148,9 +131,6 @@ final class SrtParserTest extends TestCase
     /**
      * @return void
      * @throws \PHPUnit\Framework\ExpectationFailedException
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
      * @throws \RuntimeException
      */
     public function testParsedBlockHasCorrectText(): void
@@ -159,6 +139,9 @@ final class SrtParserTest extends TestCase
 
         $result = $this->parser->parse($srt);
 
+        /**
+         * @var $blocks SrtBlockNode[]
+         */
         $blocks = iterator_to_array($result);
         self::assertSame('Hello world', $blocks[0]->getText());
     }
@@ -166,9 +149,6 @@ final class SrtParserTest extends TestCase
     /**
      * @return void
      * @throws \PHPUnit\Framework\ExpectationFailedException
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
      * @throws \RuntimeException
      */
     public function testParseFromStreamResource(): void
@@ -183,6 +163,9 @@ final class SrtParserTest extends TestCase
             $result = $this->parser->parse(new ResourceSource($stream));
 
             self::assertCount(1, $result);
+            /**
+             * @var $blocks SrtBlockNode[]
+             */
             $blocks = iterator_to_array($result);
             self::assertSame('From stream', $blocks[0]->getText());
         } finally {
@@ -198,9 +181,6 @@ final class SrtParserTest extends TestCase
     /**
      * @return void
      * @throws \PHPUnit\Framework\ExpectationFailedException
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
      * @throws \RuntimeException
      */
     public function testParseFromEmptyStream(): void
@@ -225,9 +205,6 @@ final class SrtParserTest extends TestCase
     /**
      * @return void
      * @throws \PHPUnit\Framework\ExpectationFailedException
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
      * @throws \RuntimeException
      */
     public function testParseWithWindowsLineEndings(): void
@@ -237,6 +214,9 @@ final class SrtParserTest extends TestCase
         $result = $this->parser->parse(new StringSource($srt));
 
         self::assertCount(1, $result);
+        /**
+         * @var $blocks SrtBlockNode[]
+         */
         $blocks = iterator_to_array($result);
         self::assertSame('Windows line endings', $blocks[0]->getText());
     }
@@ -244,9 +224,6 @@ final class SrtParserTest extends TestCase
     /**
      * @return void
      * @throws \PHPUnit\Framework\ExpectationFailedException
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
      * @throws \RuntimeException
      */
     public function testParseMultilineText(): void
@@ -255,6 +232,9 @@ final class SrtParserTest extends TestCase
 
         $result = $this->parser->parse(new StringSource($srt));
 
+        /**
+         * @var $blocks SrtBlockNode[]
+         */
         $blocks = iterator_to_array($result);
         self::assertSame('First line Second line', $blocks[0]->getText());
     }
@@ -262,9 +242,6 @@ final class SrtParserTest extends TestCase
     /**
      * @return void
      * @throws \PHPUnit\Framework\ExpectationFailedException
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
      * @throws \RuntimeException
      */
     public function testParseWithPeriodTimeSeparator(): void
@@ -273,6 +250,9 @@ final class SrtParserTest extends TestCase
 
         $result = $this->parser->parse(new StringSource($srt));
 
+        /**
+         * @var $blocks SrtBlockNode[]
+         */
         $blocks = iterator_to_array($result);
         self::assertSame(1500, $blocks[0]->getStartTime());
         self::assertSame(2750, $blocks[0]->getEndTime());
@@ -281,9 +261,6 @@ final class SrtParserTest extends TestCase
     /**
      * @return void
      * @throws \PHPUnit\Framework\ExpectationFailedException
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
      * @throws \RuntimeException
      */
     public function testParseWithUnicodeText(): void
@@ -292,6 +269,9 @@ final class SrtParserTest extends TestCase
 
         $result = $this->parser->parse(new StringSource($srt));
 
+        /**
+         * @var $blocks SrtBlockNode[]
+         */
         $blocks = iterator_to_array($result);
         self::assertSame('日本語テキスト', $blocks[0]->getText());
     }
@@ -299,9 +279,6 @@ final class SrtParserTest extends TestCase
     /**
      * @return void
      * @throws \PHPUnit\Framework\ExpectationFailedException
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
      * @throws \RuntimeException
      */
     public function testParseWithHtmlTags(): void
@@ -310,6 +287,9 @@ final class SrtParserTest extends TestCase
 
         $result = $this->parser->parse(new StringSource($srt));
 
+        /**
+         * @var $blocks SrtBlockNode[]
+         */
         $blocks = iterator_to_array($result);
         self::assertSame('<i>Italic text</i>', $blocks[0]->getText());
     }
@@ -318,9 +298,6 @@ final class SrtParserTest extends TestCase
      * @return void
      * @throws \PHPUnit\Framework\Exception
      * @throws \RuntimeException
-     * @throws \Phplrt\Contracts\Parser\ParserExceptionInterface
-     * @throws \Phplrt\Contracts\Parser\ParserRuntimeExceptionInterface
-     * @throws \Phplrt\Contracts\Source\SourceExceptionInterface
      */
     public function testParseThrowsExceptionForInvalidSrt(): void
     {
